@@ -8,7 +8,7 @@
   var ACCOUNTS = {
     admin:       { pass: "Admin@123",    page: "admin/admin-panel.html" },
     hr_manager:  { pass: "Hr@12345",     page: "hr/hr.html" },
-    trainer1:    { pass: "Trainer@123",  page: "trainer/trainer.html" },
+    trainer1:    { pass: "Trainer@123",  page: "trainer/1-dashboard.html" },
     employee1:   { pass: "Employee@123", page: "employee/employee.html" }
   };
 

@@ -1,4 +1,24 @@
 <!DOCTYPE html>
+<!--
+  ==================================================================
+  TRAINER > Assign Training   (file: trainer/4-assign-training.html)
+  Sidebar button: "Assign Training"
+
+  This one file holds 1 view(s). Only ONE is visible at a time.
+  The #hash in the URL picks the view (app.js 10. initViews()).
+  No #hash  -> view 1 is shown.
+
+  Views in this file:
+       1. #assign                   Assign a module to an employee
+
+  Shared files:
+    ../static/css/style.css   all styling
+    ../static/js/layout.js    sidebar + topbar (Layout.sidebar / Layout.topbar)
+    ../static/js/app.js       page behaviour (numbered sections 0-10)
+    ../static/js/charts.js    <canvas data-chart> charts
+    ../static/js/demo.js      fake login/logout + form submit (no backend)
+  ==================================================================
+-->
 
 <html lang="en">
 <head>
@@ -13,18 +33,23 @@
   <script src="../static/js/layout.js"></script>
   
 <div class="app">
-  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
-  <script>Layout.sidebar('trainer','trainer-assign.html');</script>
+  <!-- ======= Sidebar: built by layout.js (Layout.sidebar). 2nd argument = menu item to highlight ======= -->
+  <script>Layout.sidebar('trainer','4-assign-training.html');</script>
 
-  <!-- ======= Main area ======= -->
+  <!-- ======= Main area: topbar (layout.js) + views below ======= -->
   <div class="main">
     <script>Layout.topbar('trainer',"Assign Training");</script>
 
     <main class="content">
-      
-
-
-      
+      <!-- ============================================================
+           VIEW 1: #assign  (default, shown first)
+           What  : Assign a module to an employee
+           Open  : 4-assign-training.html
+           JS    : app.js 3. initConfirmForms() -> "Are you sure?" on delete
+                   app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="assign" data-title="Assign Training">
 <div class="grid grid-main">
   <div class="card">
     <div class="card-header"><h3>Current assignments</h3></div>
@@ -102,8 +127,8 @@
         
 <div class="form-group ">
   
-    <label for="id_employee">Employee<span class="req">*</span></label>
-    <select name="employee" class="form-control" required id="id_employee">
+    <label for="assign-employee">Employee<span class="req">*</span></label>
+    <select name="employee" class="form-control" required id="assign-employee">
   <option value="" selected>---------</option>
 
   <option value="7">Karim Uddin (employee3)</option>
@@ -118,8 +143,8 @@
 
 <div class="form-group ">
   
-    <label for="id_module">Module<span class="req">*</span></label>
-    <select name="module" class="form-control" required id="id_module">
+    <label for="assign-module">Module<span class="req">*</span></label>
+    <select name="module" class="form-control" required id="assign-module">
   <option value="" selected>---------</option>
 
   <option value="4">Team Leadership Basics [Leadership]</option>
@@ -138,8 +163,8 @@
 
 <div class="form-group ">
   
-    <label for="id_due_date">Due date</label>
-    <input type="date" name="due_date" class="form-control" id="id_due_date">
+    <label for="assign-due-date">Due date</label>
+    <input type="date" name="due_date" class="form-control" id="assign-due-date">
   
   
   
@@ -150,6 +175,8 @@
     </div>
   </div>
 </div>
+      </section>
+      <!-- /VIEW #assign -->
 
     </main>
   </div>

@@ -1,4 +1,24 @@
 <!DOCTYPE html>
+<!--
+  ==================================================================
+  TRAINER > Dashboard   (file: trainer/1-dashboard.html)
+  Sidebar button: "Dashboard"
+
+  This one file holds 1 view(s). Only ONE is visible at a time.
+  The #hash in the URL picks the view (app.js 10. initViews()).
+  No #hash  -> view 1 is shown.
+
+  Views in this file:
+       1. #dashboard                Stats, charts, waiting submissions
+
+  Shared files:
+    ../static/css/style.css   all styling
+    ../static/js/layout.js    sidebar + topbar (Layout.sidebar / Layout.topbar)
+    ../static/js/app.js       page behaviour (numbered sections 0-10)
+    ../static/js/charts.js    <canvas data-chart> charts
+    ../static/js/demo.js      fake login/logout + form submit (no backend)
+  ==================================================================
+-->
 
 <html lang="en">
 <head>
@@ -13,20 +33,23 @@
   <script src="../static/js/layout.js"></script>
   
 <div class="app">
-  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
-  <script>Layout.sidebar('trainer','trainer.html');</script>
+  <!-- ======= Sidebar: built by layout.js (Layout.sidebar). 2nd argument = menu item to highlight ======= -->
+  <script>Layout.sidebar('trainer','1-dashboard.html');</script>
 
-  <!-- ======= Main area ======= -->
+  <!-- ======= Main area: topbar (layout.js) + views below ======= -->
   <div class="main">
     <script>Layout.topbar('trainer',"Trainer Dashboard");</script>
 
     <main class="content">
-      
-
-
-      
+      <!-- ============================================================
+           VIEW 1: #dashboard  (default, shown first)
+           What  : Stats, charts, waiting submissions
+           Open  : 1-dashboard.html
+           JS    : charts.js renderAll() -> <canvas data-chart>
+           ============================================================ -->
+      <section class="view" data-view="dashboard" data-title="Trainer Dashboard">
 <div class="page-head"><div><h2>Hello, Imran</h2><p>Your trainees, modules and submissions waiting for evaluation.</p></div>
-  <div class="actions"><a href="trainer-assign.html" class="btn btn-primary">Assign training</a><a href="modules-add.html" class="btn btn-outline">+ New module</a></div></div>
+  <div class="actions"><a href="4-assign-training.html" class="btn btn-primary">Assign training</a><a href="3-modules.html#module-add" class="btn btn-outline">+ New module</a></div></div>
 
 <div class="grid grid-4">
   <div class="card stat-card"><div class="stat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="stat-value">2</div><div class="stat-label">Assigned employees</div></div></div>
@@ -41,12 +64,14 @@
 </div>
 
 <div class="card section">
-  <div class="card-header"><h3>Waiting for your evaluation</h3><a href="trainer-submissions.html" class="small">View all</a></div>
+  <div class="card-header"><h3>Waiting for your evaluation</h3><a href="5-submissions.html" class="small">View all</a></div>
   
 <div class="empty"><svg class="icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><p>All caught up. No submissions waiting.</p></div>
 
 </div>
 <script id="chart-data" type="application/json">{"evaluation": {"labels": ["Pending evaluation", "Evaluated"], "values": [0, 1], "colors": ["#f59e0b", "#10b981"]}, "progress": {"labels": ["Rafiq Ahmed", "Karim Uddin"], "datasets": [{"label": "Avg progress %", "values": [30, 0]}], "max": 100}}</script>
+      </section>
+      <!-- /VIEW #dashboard -->
 
     </main>
   </div>

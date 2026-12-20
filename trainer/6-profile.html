@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+  ==================================================================
+  TRAINER > My Profile   (file: trainer/6-profile.html)
+  Sidebar button: "My Profile"
+
+  This one file holds 2 view(s). Only ONE is visible at a time.
+  The #hash in the URL picks the view (app.js 10. initViews()).
+  No #hash  -> view 1 is shown.
+
+  Views in this file:
+       1. #profile                  Edit my profile info
+       2. #change-password          Change password form
+
+  Shared files:
+    ../static/css/style.css   all styling
+    ../static/js/layout.js    sidebar + topbar (Layout.sidebar / Layout.topbar)
+    ../static/js/app.js       page behaviour (numbered sections 0-10)
+    ../static/js/charts.js    <canvas data-chart> charts
+    ../static/js/demo.js      fake login/logout + form submit (no backend)
+  ==================================================================
+-->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar: built by layout.js (Layout.sidebar). 2nd argument = menu item to highlight ======= -->
+  <script>Layout.sidebar('trainer','6-profile.html');</script>
+
+  <!-- ======= Main area: topbar (layout.js) + views below ======= -->
+  <div class="main">
+    <script>Layout.topbar('trainer',"My Profile");</script>
+
+    <main class="content">
+      <!-- ============================================================
+           VIEW 1: #profile  (default, shown first)
+           What  : Edit my profile info
+           Open  : 6-profile.html
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="profile" data-title="My Profile">
+<div class="grid grid-main">
+  <div class="card form-card" style="max-width:none">
+    <div class="card-header"><h2>Personal information</h2></div>
+    <div class="card-body">
+      <form method="post" novalidate data-lock>
+        
+        <div class="form-row">
+          
+<div class="form-group ">
+  
+    <label for="profile-user-first-name">First name</label>
+    <input type="text" name="user-first_name" value="Imran" maxlength="150" class="form-control" id="profile-user-first-name">
+  
+  
+  
+</div>
+
+          
+<div class="form-group ">
+  
+    <label for="profile-user-last-name">Last name</label>
+    <input type="text" name="user-last_name" value="Hossain" maxlength="150" class="form-control" id="profile-user-last-name">
+  
+  
+  
+</div>
+
+        </div>
+        <div class="form-row">
+          
+<div class="form-group ">
+  
+    <label for="profile-user-email">Email<span class="req">*</span></label>
+    <input type="email" name="user-email" value="imran@corptrain.local" maxlength="320" class="form-control" required id="profile-user-email">
+  
+  
+  
+</div>
+
+          
+<div class="form-group ">
+  
+    <label for="profile-user-phone">Phone</label>
+    <input type="text" name="user-phone" maxlength="20" class="form-control" id="profile-user-phone">
+  
+  
+  
+</div>
+
+        </div>
+        
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Save changes</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2>Account</h2></div>
+    <div class="card-body">
+      <dl class="kv">
+        <dt>Username</dt><dd>trainer1</dd>
+        <dt>Role</dt><dd><span class="badge badge-trainer">Trainer</span></dd>
+        <dt>Member since</dt><dd>20 Dec 2026</dd>
+        
+      </dl>
+      <a href="6-profile.html#change-password" class="btn btn-outline mt-2">Change password</a>
+    </div>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #profile -->
+
+      <!-- ============================================================
+           VIEW 2: #change-password
+           What  : Change password form
+           Open  : 6-profile.html#change-password
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="change-password" data-title="Change Password">
+<div class="card form-card">
+  <div class="card-body">
+    <form method="post" novalidate data-lock>
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="change-password-old-password">Old password<span class="req">*</span></label>
+    <input type="password" name="old_password" autocomplete="current-password" autofocus class="form-control" required id="change-password-old-password">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="change-password-new-password1">New password<span class="req">*</span></label>
+    <input type="password" name="new_password1" autocomplete="new-password" class="form-control" required id="change-password-new-password1">
+  
+  <small class="help"><ul><li>Your password can’t be too similar to your other personal information.</li><li>Your password must contain at least 8 characters.</li><li>Your password can’t be a commonly used password.</li><li>Your password can’t be entirely numeric.</li></ul></small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="change-password-new-password2">New password confirmation<span class="req">*</span></label>
+    <input type="password" name="new_password2" autocomplete="new-password" class="form-control" required id="change-password-new-password2">
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Update password</button>
+        <a href="6-profile.html" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #change-password -->
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>
