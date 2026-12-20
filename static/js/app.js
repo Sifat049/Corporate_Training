@@ -8,6 +8,7 @@
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
+    initViews();      // first: decide which <section class="view"> is visible
     initPageTitle();
     initSidebar();
     initMessages();
@@ -153,5 +154,34 @@
     }
     p1.addEventListener("input", check);
     p2.addEventListener("input", check);
+  }
+
+  /* 10. Views: ekta HTML file e onek <section class="view" data-view="..."> thake.
+     URL er #hash dekhe matching section dekhai, baki gulo hide (hidden).
+       3-modules.html            -> prothom view (#modules-list)
+       3-modules.html#module-1   -> <section class="view" data-view="module-1">
+     Section er data-title topbar heading ar browser tab title e boshe.
+     Link click korle page reload hoy na, shudhu "hashchange" event hoy.
+     (id na diye data-view use kora hoyeche, noile browser nije #id er dike scroll kore.) */
+  function initViews() {
+    var views = document.querySelectorAll("section.view");
+    if (!views.length) return;
+
+    function show() {
+      var name = location.hash.slice(1);
+      var target = null;
+      views.forEach(function (v) { if (v.getAttribute("data-view") === name) target = v; });
+      if (!target) target = views[0];
+      views.forEach(function (v) { v.hidden = v !== target; });
+
+      var h = document.getElementById("pageHeading");
+      if (h && target.getAttribute("data-title")) h.textContent = target.getAttribute("data-title");
+      initPageTitle();
+      window.scrollTo(0, 0);
+      window.dispatchEvent(new Event("resize")); // charts.js abar draw kore (hidden thakle width 0 chilo)
+    }
+
+    show();
+    window.addEventListener("hashchange", show);
   }
 })();

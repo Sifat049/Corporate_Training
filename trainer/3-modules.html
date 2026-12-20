@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<!--
+  ==================================================================
+  TRAINER > My Modules   (file: trainer/3-modules.html)
+  Sidebar button: "My Modules"
+
+  This one file holds 20 view(s). Only ONE is visible at a time.
+  The #hash in the URL picks the view (app.js 10. initViews()).
+  No #hash  -> view 1 is shown.
+
+  Views in this file:
+       1. #modules-list             List of my modules
+       2. #module-add               Create new module form
+       3. #module-1                 Module 1 details (lessons, tasks, resources)
+       4. #module-1-edit            Edit module 1 form
+       5. #module-1-lesson-add      Add lesson to module 1
+       6. #lesson-1-edit            Edit lesson 1 (module 1)
+       7. #lesson-2-edit            Edit lesson 2 (module 1)
+       8. #lesson-3-edit            Edit lesson 3 (module 1)
+       9. #module-1-task-add        Create task in module 1
+       10. #task-1-edit              Edit task 1 (module 1)
+       11. #task-2-edit              Edit task 2 (module 1)
+       12. #module-1-resource-add    Upload resource to module 1
+       13. #module-4                 Module 4 details (lessons, tasks, resources)
+       14. #module-4-edit            Edit module 4 form
+       15. #module-4-lesson-add      Add lesson to module 4
+       16. #lesson-8-edit            Edit lesson 8 (module 4)
+       17. #lesson-9-edit            Edit lesson 9 (module 4)
+       18. #module-4-task-add        Create task in module 4
+       19. #task-5-edit              Edit task 5 (module 4)
+       20. #module-4-resource-add    Upload resource to module 4
+
+  Shared files:
+    ../static/css/style.css   all styling
+    ../static/js/layout.js    sidebar + topbar (Layout.sidebar / Layout.topbar)
+    ../static/js/app.js       page behaviour (numbered sections 0-10)
+    ../static/js/charts.js    <canvas data-chart> charts
+    ../static/js/demo.js      fake login/logout + form submit (no backend)
+  ==================================================================
+-->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar: built by layout.js (Layout.sidebar). 2nd argument = menu item to highlight ======= -->
+  <script>Layout.sidebar('trainer','3-modules.html');</script>
+
+  <!-- ======= Main area: topbar (layout.js) + views below ======= -->
+  <div class="main">
+    <script>Layout.topbar('trainer',"My Modules");</script>
+
+    <main class="content">
+      <!-- ============================================================
+           VIEW 1: #modules-list  (default, shown first)
+           What  : List of my modules
+           Open  : 3-modules.html
+           JS    : app.js 3. initConfirmForms() -> "Are you sure?" on delete
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="modules-list" data-title="My Modules">
+<div class="page-head">
+  <div><h2>Modules you created</h2><p>Create modules, then add lessons, video/document resources and tasks.</p></div>
+  <a href="3-modules.html#module-add" class="btn btn-primary">+ Create module</a>
+</div>
+<div class="card">
+  <form method="get" class="filter-bar">
+    <input type="search" name="q" value="" class="form-control search" placeholder="Search modules...">
+    <select name="category" class="form-control" onchange="this.form.submit()">
+      <option value="">All categories</option>
+      <option value="2" >Communication</option><option value="4" >Compliance &amp; Safety</option><option value="3" >Leadership</option><option value="1" >Technical Skills</option>
+    </select>
+    <button class="btn btn-outline">Search</button>
+  </form>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Module</th><th>Category</th><th>Level</th><th>Hours</th><th>Lessons</th><th>Tasks</th><th>Assigned</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><a href="3-modules.html#module-1" class="cell-title">Python for Beginners</a><div class="cell-sub">by Imran Hossain</div></td>
+          <td>Technical Skills</td>
+          <td>Beginner</td>
+          <td>12h</td>
+          <td>3</td>
+          <td>2</td>
+          <td>2</td>
+          <td><span class="badge badge-approved">Published</span></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="3-modules.html#module-1" class="btn btn-outline btn-sm">Manage</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete 'Python for Beginners' with all lessons, resources and tasks?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td>
+        </tr>
+      
+        <tr>
+          <td><a href="3-modules.html#module-4" class="cell-title">Team Leadership Basics</a><div class="cell-sub">by Imran Hossain</div></td>
+          <td>Leadership</td>
+          <td>Intermediate</td>
+          <td>10h</td>
+          <td>2</td>
+          <td>1</td>
+          <td>1</td>
+          <td><span class="badge badge-approved">Published</span></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="3-modules.html#module-4" class="btn btn-outline btn-sm">Manage</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete 'Team Leadership Basics' with all lessons, resources and tasks?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #modules-list -->
+
+      <!-- ============================================================
+           VIEW 2: #module-add
+           What  : Create new module form
+           Open  : 3-modules.html#module-add
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-add" data-title="Create Training Module">
+<div class="card form-card">
+  
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="module-add-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" maxlength="200" class="form-control" required id="module-add-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-add-category">Category<span class="req">*</span></label>
+    <select name="category" class="form-control" required id="module-add-category">
+  <option value="" selected>---------</option>
+
+  <option value="2">Communication</option>
+
+  <option value="4">Compliance &amp; Safety</option>
+
+  <option value="3">Leadership</option>
+
+  <option value="1">Technical Skills</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-add-description">Description<span class="req">*</span></label>
+    <textarea name="description" cols="40" rows="4" class="form-control" required id="module-add-description">
+</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-add-difficulty">Difficulty<span class="req">*</span></label>
+    <select name="difficulty" class="form-control" id="module-add-difficulty">
+  <option value="beginner" selected>Beginner</option>
+
+  <option value="intermediate">Intermediate</option>
+
+  <option value="advanced">Advanced</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-add-duration-hours">Duration hours<span class="req">*</span></label>
+    <input type="number" name="duration_hours" value="1" min="0" class="form-control" required id="module-add-duration-hours">
+  
+  <small class="help">Estimated hours (1-200)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label class="check-label" for="module-add-is-published"><input type="checkbox" name="is_published" class="form-check" id="module-add-is-published" checked> <span>Published (visible for assignment)</span></label>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Create module</button>
+        
+          <a href="3-modules.html" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-add -->
+
+      <!-- ============================================================
+           VIEW 3: #module-1
+           What  : Module 1 details (lessons, tasks, resources)
+           Open  : 3-modules.html#module-1
+           JS    : app.js 3. initConfirmForms() -> "Are you sure?" on delete
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-1" data-title="Python for Beginners">
+<div class="page-head">
+  <div>
+    <div class="flex gap-1 wrap items-center">
+      <span class="badge badge-primary">Technical Skills</span>
+      <span class="badge badge-muted">Beginner</span>
+      <span class="badge badge-muted">12 hours</span>
+      <span class="badge badge-approved">Published</span>
+    </div>
+    <p class="mt-1">Learn Python basics: variables, conditions, loops and functions with hands-on practice.</p>
+  </div>
+  <div class="actions">
+    <a href="3-modules.html#module-1-edit" class="btn btn-outline">Edit module</a>
+    <a href="3-modules.html" class="btn btn-outline">&larr; Back</a>
+  </div>
+</div>
+
+<div class="grid grid-main">
+  <div>
+    <!-- Lessons -->
+    <div class="card">
+      <div class="card-header"><h3>Lessons (3)</h3><a href="3-modules.html#module-1-lesson-add" class="btn btn-primary btn-sm">+ Add lesson</a></div>
+      
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>#</th><th>Title</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>1</td><td><div class="cell-title">Variables and Data Types</div><div class="cell-sub">Python e variable e value rakha hoy. Example: name = &#x27;Rafiq&#x27;, age = 24. Common types: int…</div></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="3-modules.html#lesson-1-edit" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete this lesson?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td></tr>
+        
+          <tr><td>2</td><td><div class="cell-title">Conditions and Loops</div><div class="cell-sub">if / elif / else diye decision nei. for ar while loop diye kaj repeat kori.</div></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="3-modules.html#lesson-2-edit" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete this lesson?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td></tr>
+        
+          <tr><td>3</td><td><div class="cell-title">Functions</div><div class="cell-sub">def keyword diye function banano hoy. Function code reuse korte help kore.</div></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="3-modules.html#lesson-3-edit" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete this lesson?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td></tr>
+        
+        </tbody></table></div>
+      
+    </div>
+
+    <!-- Resources -->
+    <div class="card">
+      <div class="card-header"><h3>Video &amp; document resources (1)</h3><a href="3-modules.html#module-1-resource-add" class="btn btn-primary btn-sm">+ Upload resource</a></div>
+      
+      <ul class="list">
+        
+        <li>
+          <div><div class="cell-title">Python Quick Reference (Cheat Sheet)</div><div class="cell-sub"><span class="badge badge-muted">Document</span> python_cheat_sheet.txt</div></div>
+          <div class="actions">
+            <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete this resource file?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div>
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <!-- Tasks -->
+    <div class="card">
+      <div class="card-header"><h3>Tasks / assignments (2)</h3><a href="3-modules.html#module-1-task-add" class="btn btn-primary btn-sm">+ Create task</a></div>
+      
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Task</th><th>Due</th><th>Max score</th><th>Submissions</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr>
+            <td><div class="cell-title">Write a Number Guessing Program</div><div class="cell-sub">Write a Python program that picks a random number from 1 to 20 and le…</div></td>
+            <td class="nowrap">03 Jan 2027</td><td>100</td><td>1</td>
+            <td class="text-right"><div class="actions" style="justify-content:flex-end">
+              <a href="3-modules.html#task-1-edit" class="btn btn-outline btn-sm">Edit</a>
+              <form method="post" action="#" class="inline" data-confirm="Delete this task and its submissions?"><button class="btn btn-danger btn-sm">Delete</button></form>
+            </div></td>
+          </tr>
+        
+          <tr>
+            <td><div class="cell-title">Functions Practice Sheet</div><div class="cell-sub">Create 3 small functions: add(a,b), is_even(n) and greet(name). Expla…</div></td>
+            <td class="nowrap">10 Jan 2027</td><td>50</td><td>0</td>
+            <td class="text-right"><div class="actions" style="justify-content:flex-end">
+              <a href="3-modules.html#task-2-edit" class="btn btn-outline btn-sm">Edit</a>
+              <form method="post" action="#" class="inline" data-confirm="Delete this task and its submissions?"><button class="btn btn-danger btn-sm">Delete</button></form>
+            </div></td>
+          </tr>
+        
+        </tbody></table></div>
+      
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-header"><h3>Assigned employees</h3></div>
+      
+      <ul class="list">
+        
+        <li style="flex-direction:column;align-items:stretch;gap:.4rem">
+          <div class="flex between"><span class="cell-title">Karim Uddin</span><span class="badge badge-not_started">Not Started</span></div>
+          
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+
+        </li>
+        
+        <li style="flex-direction:column;align-items:stretch;gap:.4rem">
+          <div class="flex between"><span class="cell-title">Rafiq Ahmed</span><span class="badge badge-in_progress">In Progress</span></div>
+          
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="mid" data-value="60"></span></div>
+  <span class="pct">60%</span>
+</div>
+
+        </li>
+        
+      </ul>
+      
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Details</h3></div>
+      <div class="card-body"><dl class="kv">
+        <dt>Created by</dt><dd>Imran Hossain</dd>
+        <dt>Created</dt><dd>20 Dec 2026</dd>
+        <dt>Updated</dt><dd>20 Dec 2026</dd>
+      </dl></div>
+    </div>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-1 -->
+
+      <!-- ============================================================
+           VIEW 4: #module-1-edit
+           What  : Edit module 1 form
+           Open  : 3-modules.html#module-1-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-1-edit" data-title="Edit Module: Python for Beginners">
+<div class="card form-card">
+  
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="module-1-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Python for Beginners" maxlength="200" class="form-control" required id="module-1-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-edit-category">Category<span class="req">*</span></label>
+    <select name="category" class="form-control" required id="module-1-edit-category">
+  <option value="">---------</option>
+
+  <option value="2">Communication</option>
+
+  <option value="4">Compliance &amp; Safety</option>
+
+  <option value="3">Leadership</option>
+
+  <option value="1" selected>Technical Skills</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-edit-description">Description<span class="req">*</span></label>
+    <textarea name="description" cols="40" rows="4" class="form-control" required id="module-1-edit-description">
+Learn Python basics: variables, conditions, loops and functions with hands-on practice.</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-edit-difficulty">Difficulty<span class="req">*</span></label>
+    <select name="difficulty" class="form-control" id="module-1-edit-difficulty">
+  <option value="beginner" selected>Beginner</option>
+
+  <option value="intermediate">Intermediate</option>
+
+  <option value="advanced">Advanced</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-edit-duration-hours">Duration hours<span class="req">*</span></label>
+    <input type="number" name="duration_hours" value="12" min="0" class="form-control" required id="module-1-edit-duration-hours">
+  
+  <small class="help">Estimated hours (1-200)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label class="check-label" for="module-1-edit-is-published"><input type="checkbox" name="is_published" class="form-check" id="module-1-edit-is-published" checked> <span>Published (visible for assignment)</span></label>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Update module</button>
+        
+          <a href="3-modules.html#module-1" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-1-edit -->
+
+      <!-- ============================================================
+           VIEW 5: #module-1-lesson-add
+           What  : Add lesson to module 1
+           Open  : 3-modules.html#module-1-lesson-add
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-1-lesson-add" data-title="Add Lesson">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Python for Beginners</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="module-1-lesson-add-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" maxlength="200" class="form-control" required id="module-1-lesson-add-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-lesson-add-order">Order<span class="req">*</span></label>
+    <input type="number" name="order" value="4" min="0" class="form-control" required id="module-1-lesson-add-order">
+  
+  <small class="help">Lesson sequence number (1, 2, 3 ...)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-lesson-add-content">Content<span class="req">*</span></label>
+    <textarea name="content" cols="40" rows="8" class="form-control" required id="module-1-lesson-add-content">
+</textarea>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-1" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-1-lesson-add -->
+
+      <!-- ============================================================
+           VIEW 6: #lesson-1-edit
+           What  : Edit lesson 1 (module 1)
+           Open  : 3-modules.html#lesson-1-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="lesson-1-edit" data-title="Edit Lesson">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Python for Beginners</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="lesson-1-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Variables and Data Types" maxlength="200" class="form-control" required id="lesson-1-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-1-edit-order">Order<span class="req">*</span></label>
+    <input type="number" name="order" value="1" min="0" class="form-control" required id="lesson-1-edit-order">
+  
+  <small class="help">Lesson sequence number (1, 2, 3 ...)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-1-edit-content">Content<span class="req">*</span></label>
+    <textarea name="content" cols="40" rows="8" class="form-control" required id="lesson-1-edit-content">
+Python e variable e value rakha hoy. Example: name = &#x27;Rafiq&#x27;, age = 24. Common types: int, float, str, bool, list, dict.</textarea>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-1" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #lesson-1-edit -->
+
+      <!-- ============================================================
+           VIEW 7: #lesson-2-edit
+           What  : Edit lesson 2 (module 1)
+           Open  : 3-modules.html#lesson-2-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="lesson-2-edit" data-title="Edit Lesson">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Python for Beginners</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="lesson-2-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Conditions and Loops" maxlength="200" class="form-control" required id="lesson-2-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-2-edit-order">Order<span class="req">*</span></label>
+    <input type="number" name="order" value="2" min="0" class="form-control" required id="lesson-2-edit-order">
+  
+  <small class="help">Lesson sequence number (1, 2, 3 ...)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-2-edit-content">Content<span class="req">*</span></label>
+    <textarea name="content" cols="40" rows="8" class="form-control" required id="lesson-2-edit-content">
+if / elif / else diye decision nei. for ar while loop diye kaj repeat kori.</textarea>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-1" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #lesson-2-edit -->
+
+      <!-- ============================================================
+           VIEW 8: #lesson-3-edit
+           What  : Edit lesson 3 (module 1)
+           Open  : 3-modules.html#lesson-3-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="lesson-3-edit" data-title="Edit Lesson">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Python for Beginners</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="lesson-3-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Functions" maxlength="200" class="form-control" required id="lesson-3-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-3-edit-order">Order<span class="req">*</span></label>
+    <input type="number" name="order" value="3" min="0" class="form-control" required id="lesson-3-edit-order">
+  
+  <small class="help">Lesson sequence number (1, 2, 3 ...)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-3-edit-content">Content<span class="req">*</span></label>
+    <textarea name="content" cols="40" rows="8" class="form-control" required id="lesson-3-edit-content">
+def keyword diye function banano hoy. Function code reuse korte help kore.</textarea>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-1" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #lesson-3-edit -->
+
+      <!-- ============================================================
+           VIEW 9: #module-1-task-add
+           What  : Create task in module 1
+           Open  : 3-modules.html#module-1-task-add
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-1-task-add" data-title="Create Task">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Python for Beginners</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="module-1-task-add-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" maxlength="200" class="form-control" required id="module-1-task-add-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-task-add-instructions">Instructions<span class="req">*</span></label>
+    <textarea name="instructions" cols="40" rows="5" class="form-control" required id="module-1-task-add-instructions">
+</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-task-add-due-date">Due date</label>
+    <input type="date" name="due_date" class="form-control" id="module-1-task-add-due-date">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-task-add-max-score">Max score<span class="req">*</span></label>
+    <input type="number" name="max_score" value="100" min="0" class="form-control" required id="module-1-task-add-max-score">
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-1" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-1-task-add -->
+
+      <!-- ============================================================
+           VIEW 10: #task-1-edit
+           What  : Edit task 1 (module 1)
+           Open  : 3-modules.html#task-1-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="task-1-edit" data-title="Edit Task">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Python for Beginners</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="task-1-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Write a Number Guessing Program" maxlength="200" class="form-control" required id="task-1-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="task-1-edit-instructions">Instructions<span class="req">*</span></label>
+    <textarea name="instructions" cols="40" rows="5" class="form-control" required id="task-1-edit-instructions">
+Write a Python program that picks a random number from 1 to 20 and lets the user guess until correct. Paste your code in the answer box.</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="task-1-edit-due-date">Due date</label>
+    <input type="date" name="due_date" value="2027-01-03" class="form-control" id="task-1-edit-due-date">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="task-1-edit-max-score">Max score<span class="req">*</span></label>
+    <input type="number" name="max_score" value="100" min="0" class="form-control" required id="task-1-edit-max-score">
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-1" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #task-1-edit -->
+
+      <!-- ============================================================
+           VIEW 11: #task-2-edit
+           What  : Edit task 2 (module 1)
+           Open  : 3-modules.html#task-2-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="task-2-edit" data-title="Edit Task">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Python for Beginners</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="task-2-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Functions Practice Sheet" maxlength="200" class="form-control" required id="task-2-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="task-2-edit-instructions">Instructions<span class="req">*</span></label>
+    <textarea name="instructions" cols="40" rows="5" class="form-control" required id="task-2-edit-instructions">
+Create 3 small functions: add(a,b), is_even(n) and greet(name). Explain how each one works.</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="task-2-edit-due-date">Due date</label>
+    <input type="date" name="due_date" value="2027-01-10" class="form-control" id="task-2-edit-due-date">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="task-2-edit-max-score">Max score<span class="req">*</span></label>
+    <input type="number" name="max_score" value="50" min="0" class="form-control" required id="task-2-edit-max-score">
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-1" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #task-2-edit -->
+
+      <!-- ============================================================
+           VIEW 12: #module-1-resource-add
+           What  : Upload resource to module 1
+           Open  : 3-modules.html#module-1-resource-add
+           JS    : app.js 6. initFileInputs() -> file size check
+                   app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-1-resource-add" data-title="Upload Resource">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Python for Beginners</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock enctype="multipart/form-data">
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="module-1-resource-add-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" maxlength="200" class="form-control" required id="module-1-resource-add-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-resource-add-kind">Resource type<span class="req">*</span></label>
+    <select name="kind" class="form-control" id="module-1-resource-add-kind">
+  <option value="video">Video</option>
+
+  <option value="document" selected>Document</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-1-resource-add-file">File<span class="req">*</span></label>
+    <input type="file" name="file" class="form-control" required id="module-1-resource-add-file">
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-1" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-1-resource-add -->
+
+      <!-- ============================================================
+           VIEW 13: #module-4
+           What  : Module 4 details (lessons, tasks, resources)
+           Open  : 3-modules.html#module-4
+           JS    : app.js 3. initConfirmForms() -> "Are you sure?" on delete
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-4" data-title="Team Leadership Basics">
+<div class="page-head">
+  <div>
+    <div class="flex gap-1 wrap items-center">
+      <span class="badge badge-primary">Leadership</span>
+      <span class="badge badge-muted">Intermediate</span>
+      <span class="badge badge-muted">10 hours</span>
+      <span class="badge badge-approved">Published</span>
+    </div>
+    <p class="mt-1">Delegation, motivation and giving feedback as a new team lead.</p>
+  </div>
+  <div class="actions">
+    <a href="3-modules.html#module-4-edit" class="btn btn-outline">Edit module</a>
+    <a href="3-modules.html" class="btn btn-outline">&larr; Back</a>
+  </div>
+</div>
+
+<div class="grid grid-main">
+  <div>
+    <!-- Lessons -->
+    <div class="card">
+      <div class="card-header"><h3>Lessons (2)</h3><a href="3-modules.html#module-4-lesson-add" class="btn btn-primary btn-sm">+ Add lesson</a></div>
+      
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>#</th><th>Title</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>1</td><td><div class="cell-title">What Makes a Good Leader</div><div class="cell-sub">Good leaders listen, set clear goals and take responsibility.</div></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="3-modules.html#lesson-8-edit" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete this lesson?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td></tr>
+        
+          <tr><td>2</td><td><div class="cell-title">Delegation</div><div class="cell-sub">Delegate the outcome, not every step. Check progress without micro-managing.</div></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="3-modules.html#lesson-9-edit" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete this lesson?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td></tr>
+        
+        </tbody></table></div>
+      
+    </div>
+
+    <!-- Resources -->
+    <div class="card">
+      <div class="card-header"><h3>Video &amp; document resources (0)</h3><a href="3-modules.html#module-4-resource-add" class="btn btn-primary btn-sm">+ Upload resource</a></div>
+      
+<div class="empty"><svg class="icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><p>No resources uploaded.</p></div>
+
+    </div>
+
+    <!-- Tasks -->
+    <div class="card">
+      <div class="card-header"><h3>Tasks / assignments (1)</h3><a href="3-modules.html#module-4-task-add" class="btn btn-primary btn-sm">+ Create task</a></div>
+      
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Task</th><th>Due</th><th>Max score</th><th>Submissions</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr>
+            <td><div class="cell-title">Delegation Plan</div><div class="cell-sub">Choose a real project and write who you would delegate each part to a…</div></td>
+            <td class="nowrap">04 Jan 2027</td><td>100</td><td>0</td>
+            <td class="text-right"><div class="actions" style="justify-content:flex-end">
+              <a href="3-modules.html#task-5-edit" class="btn btn-outline btn-sm">Edit</a>
+              <form method="post" action="#" class="inline" data-confirm="Delete this task and its submissions?"><button class="btn btn-danger btn-sm">Delete</button></form>
+            </div></td>
+          </tr>
+        
+        </tbody></table></div>
+      
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-header"><h3>Assigned employees</h3></div>
+      
+      <ul class="list">
+        
+        <li style="flex-direction:column;align-items:stretch;gap:.4rem">
+          <div class="flex between"><span class="cell-title">Karim Uddin</span><span class="badge badge-not_started">Not Started</span></div>
+          
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+
+        </li>
+        
+      </ul>
+      
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Details</h3></div>
+      <div class="card-body"><dl class="kv">
+        <dt>Created by</dt><dd>Imran Hossain</dd>
+        <dt>Created</dt><dd>20 Dec 2026</dd>
+        <dt>Updated</dt><dd>20 Dec 2026</dd>
+      </dl></div>
+    </div>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-4 -->
+
+      <!-- ============================================================
+           VIEW 14: #module-4-edit
+           What  : Edit module 4 form
+           Open  : 3-modules.html#module-4-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-4-edit" data-title="Edit Module: Team Leadership Basics">
+<div class="card form-card">
+  
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="module-4-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Team Leadership Basics" maxlength="200" class="form-control" required id="module-4-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-edit-category">Category<span class="req">*</span></label>
+    <select name="category" class="form-control" required id="module-4-edit-category">
+  <option value="">---------</option>
+
+  <option value="2">Communication</option>
+
+  <option value="4">Compliance &amp; Safety</option>
+
+  <option value="3" selected>Leadership</option>
+
+  <option value="1">Technical Skills</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-edit-description">Description<span class="req">*</span></label>
+    <textarea name="description" cols="40" rows="4" class="form-control" required id="module-4-edit-description">
+Delegation, motivation and giving feedback as a new team lead.</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-edit-difficulty">Difficulty<span class="req">*</span></label>
+    <select name="difficulty" class="form-control" id="module-4-edit-difficulty">
+  <option value="beginner">Beginner</option>
+
+  <option value="intermediate" selected>Intermediate</option>
+
+  <option value="advanced">Advanced</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-edit-duration-hours">Duration hours<span class="req">*</span></label>
+    <input type="number" name="duration_hours" value="10" min="0" class="form-control" required id="module-4-edit-duration-hours">
+  
+  <small class="help">Estimated hours (1-200)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label class="check-label" for="module-4-edit-is-published"><input type="checkbox" name="is_published" class="form-check" id="module-4-edit-is-published" checked> <span>Published (visible for assignment)</span></label>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Update module</button>
+        
+          <a href="3-modules.html#module-4" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-4-edit -->
+
+      <!-- ============================================================
+           VIEW 15: #module-4-lesson-add
+           What  : Add lesson to module 4
+           Open  : 3-modules.html#module-4-lesson-add
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-4-lesson-add" data-title="Add Lesson">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Team Leadership Basics</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="module-4-lesson-add-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" maxlength="200" class="form-control" required id="module-4-lesson-add-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-lesson-add-order">Order<span class="req">*</span></label>
+    <input type="number" name="order" value="3" min="0" class="form-control" required id="module-4-lesson-add-order">
+  
+  <small class="help">Lesson sequence number (1, 2, 3 ...)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-lesson-add-content">Content<span class="req">*</span></label>
+    <textarea name="content" cols="40" rows="8" class="form-control" required id="module-4-lesson-add-content">
+</textarea>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-4" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-4-lesson-add -->
+
+      <!-- ============================================================
+           VIEW 16: #lesson-8-edit
+           What  : Edit lesson 8 (module 4)
+           Open  : 3-modules.html#lesson-8-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="lesson-8-edit" data-title="Edit Lesson">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Team Leadership Basics</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="lesson-8-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="What Makes a Good Leader" maxlength="200" class="form-control" required id="lesson-8-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-8-edit-order">Order<span class="req">*</span></label>
+    <input type="number" name="order" value="1" min="0" class="form-control" required id="lesson-8-edit-order">
+  
+  <small class="help">Lesson sequence number (1, 2, 3 ...)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-8-edit-content">Content<span class="req">*</span></label>
+    <textarea name="content" cols="40" rows="8" class="form-control" required id="lesson-8-edit-content">
+Good leaders listen, set clear goals and take responsibility.</textarea>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-4" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #lesson-8-edit -->
+
+      <!-- ============================================================
+           VIEW 17: #lesson-9-edit
+           What  : Edit lesson 9 (module 4)
+           Open  : 3-modules.html#lesson-9-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="lesson-9-edit" data-title="Edit Lesson">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Team Leadership Basics</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="lesson-9-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Delegation" maxlength="200" class="form-control" required id="lesson-9-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-9-edit-order">Order<span class="req">*</span></label>
+    <input type="number" name="order" value="2" min="0" class="form-control" required id="lesson-9-edit-order">
+  
+  <small class="help">Lesson sequence number (1, 2, 3 ...)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="lesson-9-edit-content">Content<span class="req">*</span></label>
+    <textarea name="content" cols="40" rows="8" class="form-control" required id="lesson-9-edit-content">
+Delegate the outcome, not every step. Check progress without micro-managing.</textarea>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-4" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #lesson-9-edit -->
+
+      <!-- ============================================================
+           VIEW 18: #module-4-task-add
+           What  : Create task in module 4
+           Open  : 3-modules.html#module-4-task-add
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-4-task-add" data-title="Create Task">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Team Leadership Basics</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="module-4-task-add-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" maxlength="200" class="form-control" required id="module-4-task-add-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-task-add-instructions">Instructions<span class="req">*</span></label>
+    <textarea name="instructions" cols="40" rows="5" class="form-control" required id="module-4-task-add-instructions">
+</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-task-add-due-date">Due date</label>
+    <input type="date" name="due_date" class="form-control" id="module-4-task-add-due-date">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-task-add-max-score">Max score<span class="req">*</span></label>
+    <input type="number" name="max_score" value="100" min="0" class="form-control" required id="module-4-task-add-max-score">
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-4" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-4-task-add -->
+
+      <!-- ============================================================
+           VIEW 19: #task-5-edit
+           What  : Edit task 5 (module 4)
+           Open  : 3-modules.html#task-5-edit
+           JS    : app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="task-5-edit" data-title="Edit Task">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Team Leadership Basics</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="task-5-edit-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Delegation Plan" maxlength="200" class="form-control" required id="task-5-edit-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="task-5-edit-instructions">Instructions<span class="req">*</span></label>
+    <textarea name="instructions" cols="40" rows="5" class="form-control" required id="task-5-edit-instructions">
+Choose a real project and write who you would delegate each part to and why.</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="task-5-edit-due-date">Due date</label>
+    <input type="date" name="due_date" value="2027-01-04" class="form-control" id="task-5-edit-due-date">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="task-5-edit-max-score">Max score<span class="req">*</span></label>
+    <input type="number" name="max_score" value="100" min="0" class="form-control" required id="task-5-edit-max-score">
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-4" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #task-5-edit -->
+
+      <!-- ============================================================
+           VIEW 20: #module-4-resource-add
+           What  : Upload resource to module 4
+           Open  : 3-modules.html#module-4-resource-add
+           JS    : app.js 6. initFileInputs() -> file size check
+                   app.js 8. initSubmitLock() -> disable button after submit
+                   demo.js -> catches submit, shows "Frontend demo" message
+           ============================================================ -->
+      <section class="view" data-view="module-4-resource-add" data-title="Upload Resource">
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Module: Team Leadership Basics</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock enctype="multipart/form-data">
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="module-4-resource-add-title">Title<span class="req">*</span></label>
+    <input type="text" name="title" maxlength="200" class="form-control" required id="module-4-resource-add-title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-resource-add-kind">Resource type<span class="req">*</span></label>
+    <select name="kind" class="form-control" id="module-4-resource-add-kind">
+  <option value="video">Video</option>
+
+  <option value="document" selected>Document</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="module-4-resource-add-file">File<span class="req">*</span></label>
+    <input type="file" name="file" class="form-control" required id="module-4-resource-add-file">
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        
+          <a href="3-modules.html#module-4" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+      </section>
+      <!-- /VIEW #module-4-resource-add -->
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>
