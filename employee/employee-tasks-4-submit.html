@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('employee','employee-tasks.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('employee',"Submit Task");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="grid grid-main">
+  <div class="card">
+    <div class="card-header"><h3>Safety Quiz Reflection</h3></div>
+    <div class="card-body">
+      <p class="small muted">Module: Workplace Safety Essentials &middot; Due 27 Dec 2026 &middot; Max score 20</p>
+      <h3>Instructions</h3>
+      <p style="white-space:pre-wrap">List three safety rules you learned and how you will apply them in your own work area.</p>
+      <hr style="border:0;border-top:1px solid var(--border);margin:1.2rem 0">
+      <form method="post" enctype="multipart/form-data" novalidate data-lock>
+        
+        
+
+        
+<div class="form-group ">
+  
+    <label for="id_answer_text">Your answer</label>
+    <textarea name="answer_text" cols="40" rows="7" placeholder="Write your answer here..." class="form-control" id="id_answer_text">
+</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_attachment">Attachment (optional)</label>
+    <input type="file" name="attachment" class="form-control" id="id_attachment">
+  
+  
+  
+</div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit task</button>
+          <a href="employee-trainings-2.html" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="card" style="align-self:start"><div class="card-header"><h3>Tips</h3></div><div class="card-body small muted">
+    <p>Write your answer in the box or attach a file (PDF, DOC, ZIP, image...). Maximum file size is 50 MB.</p>
+    <p class="mb-0">You can edit your submission until your trainer evaluates it.</p>
+  </div></div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

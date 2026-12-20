@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('hr','hr-employees.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('hr',"Employee Profile");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head">
+  <div><a href="hr-employees.html">&larr; Back to employees</a></div>
+  <form method="post" action="#" class="flex gap-1 items-center">
+    
+    <input type="hidden" name="next" value="/hr/employees/5/">
+    <label class="small muted" for="id_trainer">Trainer</label>
+    <select name="trainer" class="form-control" id="id_trainer">
+  <option value="">-- No trainer --</option>
+
+  <option value="3" selected>Imran Hossain</option>
+
+  <option value="4">Nusrat Jahan</option>
+
+</select>
+    <button class="btn btn-primary btn-sm">Assign</button>
+  </form>
+</div>
+
+
+<div class="card">
+  <div class="card-body detail-head">
+    <div class="avatar">RA</div>
+    <div style="flex:1;min-width:220px">
+      <h2 class="mb-0">Rafiq Ahmed</h2>
+      <div class="muted">Junior Developer &middot; Engineering</div>
+      <div class="small muted">rafiq@corptrain.local</div>
+    </div>
+    <dl class="kv" style="grid-template-columns:110px auto">
+      <dt>Trainer</dt><dd>Imran Hossain</dd>
+      <dt>Joined</dt><dd>20 Dec 2026</dd>
+      <dt>Avg skill</dt><dd>5.0 / 5</dd>
+      <dt>Avg progress</dt><dd>30%</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h3>Skill levels &amp; gaps</h3><span class="small muted">Green = reached, red = gap to required level</span></div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Category</th><th>Current level</th><th>Required</th><th>Gap</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="cell-title">Communication</td>
+        <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+        <td>3</td>
+        <td><span class="badge badge-danger">-3</span></td>
+      </tr>
+    
+      <tr>
+        <td class="cell-title">Compliance &amp; Safety</td>
+        <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+        <td>3</td>
+        <td><span class="badge badge-danger">-3</span></td>
+      </tr>
+    
+      <tr>
+        <td class="cell-title">Leadership</td>
+        <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+        <td>3</td>
+        <td><span class="badge badge-danger">-3</span></td>
+      </tr>
+    
+      <tr>
+        <td class="cell-title">Technical Skills</td>
+        <td>
+<span class="level-dots" title="Level 5 / required 4">
+  <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+</span>
+ <span class="small muted">Expert</span></td>
+        <td>4</td>
+        <td><span class="badge badge-success">No gap</span></td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h3>Training progress</h3></div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Module</th><th>Category</th><th>Due</th><th>Status</th><th style="min-width:170px">Progress</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="cell-title">Workplace Safety Essentials</td><td>Compliance &amp; Safety</td>
+        <td class="nowrap">09 Jan 2027</td>
+        <td><span class="badge badge-not_started">Not Started</span></td>
+        <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+</td>
+      </tr>
+    
+      <tr>
+        <td class="cell-title">Python for Beginners</td><td>Technical Skills</td>
+        <td class="nowrap">19 Jan 2027</td>
+        <td><span class="badge badge-in_progress">In Progress</span></td>
+        <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="mid" data-value="60"></span></div>
+  <span class="pct">60%</span>
+</div>
+</td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h3>Task submissions</h3></div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Task</th><th>Module</th><th>Submitted</th><th>Status</th><th>Score</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="cell-title">Write a Number Guessing Program</td><td>Python for Beginners</td>
+        <td class="nowrap">20 Dec 2026, 13:43</td>
+        <td><span class="badge badge-evaluated">Evaluated</span></td>
+        <td>85 / 100</td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

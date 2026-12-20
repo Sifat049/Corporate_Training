@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('hr','hr-progress.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('hr',"Progress Monitor");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head"><div><h2>Training progress</h2><p>Every assignment across the organisation with live progress.</p></div></div>
+<div class="card">
+  <form method="get" class="filter-bar">
+    <input type="search" class="form-control search" placeholder="Filter by employee or module..." data-table-filter="progTable">
+    <select name="status" class="form-control" onchange="this.form.submit()">
+      <option value="">All statuses</option>
+      <option value="not_started" >Not started</option>
+      <option value="in_progress" >In progress</option>
+      <option value="completed" >Completed</option>
+    </select>
+  </form>
+  <div class="table-wrap">
+    <table class="table" id="progTable">
+      <thead><tr><th>Employee</th><th>Module</th><th>Trainer</th><th>Due</th><th>Status</th><th style="min-width:170px">Progress</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><a href="hr-employees-7.html"><div class="cell-user">
+  <div class="avatar">KU</div>
+  <div><div class="cell-title">Karim Uddin</div><div class="cell-sub">@employee3</div></div>
+</div>
+</a></td>
+          <td><div class="cell-title">Team Leadership Basics</div><div class="cell-sub">Leadership</div></td>
+          <td>Imran Hossain</td>
+          <td class="nowrap">29 Jan 2027</td>
+          <td><span class="badge badge-not_started">Not Started</span></td>
+          <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+</td>
+        </tr>
+      
+        <tr>
+          <td><a href="hr-employees-7.html"><div class="cell-user">
+  <div class="avatar">KU</div>
+  <div><div class="cell-title">Karim Uddin</div><div class="cell-sub">@employee3</div></div>
+</div>
+</a></td>
+          <td><div class="cell-title">Python for Beginners</div><div class="cell-sub">Technical Skills</div></td>
+          <td>Imran Hossain</td>
+          <td class="nowrap">19 Jan 2027</td>
+          <td><span class="badge badge-not_started">Not Started</span></td>
+          <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+</td>
+        </tr>
+      
+        <tr>
+          <td><a href="hr-employees-6.html"><div class="cell-user">
+  <div class="avatar">TA</div>
+  <div><div class="cell-title">Tania Akter</div><div class="cell-sub">@employee2</div></div>
+</div>
+</a></td>
+          <td><div class="cell-title">Effective Business Communication</div><div class="cell-sub">Communication</div></td>
+          <td>Nusrat Jahan</td>
+          <td class="nowrap">14 Jan 2027</td>
+          <td><span class="badge badge-in_progress">In Progress</span></td>
+          <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="mid" data-value="67"></span></div>
+  <span class="pct">67%</span>
+</div>
+</td>
+        </tr>
+      
+        <tr>
+          <td><a href="hr-employees-5.html"><div class="cell-user">
+  <div class="avatar">RA</div>
+  <div><div class="cell-title">Rafiq Ahmed</div><div class="cell-sub">@employee1</div></div>
+</div>
+</a></td>
+          <td><div class="cell-title">Workplace Safety Essentials</div><div class="cell-sub">Compliance &amp; Safety</div></td>
+          <td>Imran Hossain</td>
+          <td class="nowrap">09 Jan 2027</td>
+          <td><span class="badge badge-not_started">Not Started</span></td>
+          <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+</td>
+        </tr>
+      
+        <tr>
+          <td><a href="hr-employees-5.html"><div class="cell-user">
+  <div class="avatar">RA</div>
+  <div><div class="cell-title">Rafiq Ahmed</div><div class="cell-sub">@employee1</div></div>
+</div>
+</a></td>
+          <td><div class="cell-title">Python for Beginners</div><div class="cell-sub">Technical Skills</div></td>
+          <td>Imran Hossain</td>
+          <td class="nowrap">19 Jan 2027</td>
+          <td><span class="badge badge-in_progress">In Progress</span></td>
+          <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="mid" data-value="60"></span></div>
+  <span class="pct">60%</span>
+</div>
+</td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

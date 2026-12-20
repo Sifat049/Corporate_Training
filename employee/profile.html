@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('employee','profile.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('employee',"My Profile");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="grid grid-main">
+  <div class="card form-card" style="max-width:none">
+    <div class="card-header"><h2>Personal information</h2></div>
+    <div class="card-body">
+      <form method="post" novalidate data-lock>
+        
+        <div class="form-row">
+          
+<div class="form-group ">
+  
+    <label for="id_user-first_name">First name</label>
+    <input type="text" name="user-first_name" value="Rafiq" maxlength="150" class="form-control" id="id_user-first_name">
+  
+  
+  
+</div>
+
+          
+<div class="form-group ">
+  
+    <label for="id_user-last_name">Last name</label>
+    <input type="text" name="user-last_name" value="Ahmed" maxlength="150" class="form-control" id="id_user-last_name">
+  
+  
+  
+</div>
+
+        </div>
+        <div class="form-row">
+          
+<div class="form-group ">
+  
+    <label for="id_user-email">Email<span class="req">*</span></label>
+    <input type="email" name="user-email" value="rafiq@corptrain.local" maxlength="320" class="form-control" required id="id_user-email">
+  
+  
+  
+</div>
+
+          
+<div class="form-group ">
+  
+    <label for="id_user-phone">Phone</label>
+    <input type="text" name="user-phone" maxlength="20" class="form-control" id="id_user-phone">
+  
+  
+  
+</div>
+
+        </div>
+        
+        <div class="form-row">
+          
+<div class="form-group ">
+  
+    <label for="id_emp-department">Department</label>
+    <input type="text" name="emp-department" value="Engineering" maxlength="100" class="form-control" id="id_emp-department">
+  
+  
+  
+</div>
+
+          
+<div class="form-group ">
+  
+    <label for="id_emp-job_title">Job title</label>
+    <input type="text" name="emp-job_title" value="Junior Developer" maxlength="100" class="form-control" id="id_emp-job_title">
+  
+  
+  
+</div>
+
+        </div>
+        
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Save changes</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2>Account</h2></div>
+    <div class="card-body">
+      <dl class="kv">
+        <dt>Username</dt><dd>employee1</dd>
+        <dt>Role</dt><dd><span class="badge badge-employee">Employee</span></dd>
+        <dt>Member since</dt><dd>20 Dec 2026</dd>
+        
+          <dt>Trainer</dt><dd>Imran Hossain</dd>
+        
+      </dl>
+      <a href="profile-password.html" class="btn btn-outline mt-2">Change password</a>
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

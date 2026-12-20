@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('hr','hr.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('hr',"HR Dashboard");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head"><div><h2>Workforce skills overview</h2><p>Identify skill gaps and monitor training progress.</p></div>
+  <a href="hr-skill-gaps.html" class="btn btn-primary">View skill gaps</a></div>
+
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="stat-value">3</div><div class="stat-label">Employees</div></div></div>
+  <div class="card stat-card"><div class="stat-icon amber"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></div><div><div class="stat-value">0</div><div class="stat-label">Without trainer</div></div></div>
+  <div class="card stat-card"><div class="stat-icon red"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><div class="stat-value">11</div><div class="stat-label">Open skill gaps</div></div></div>
+  <div class="card stat-card"><div class="stat-icon green"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="stat-value">25%</div><div class="stat-label">Avg training progress</div></div></div>
+</div>
+
+<div class="grid grid-2 section">
+  <div class="card"><div class="card-header"><h3>Assessed skill levels</h3></div><div class="card-body chart-box"><canvas data-chart="bar" data-key="skills" data-height="240"></canvas></div></div>
+  <div class="card"><div class="card-header"><h3>Progress by employee</h3></div><div class="card-body chart-box"><canvas data-chart="bar" data-key="progress" data-height="240"></canvas></div></div>
+</div>
+
+<div class="grid grid-2 section">
+  <div class="card">
+    <div class="card-header"><h3>Biggest skill gaps</h3><a href="hr-skill-gaps.html" class="small">View all</a></div>
+    
+    <ul class="list">
+      <li><div><div class="cell-title">Karim Uddin</div><div class="cell-sub">Technical Skills: level 0 / required 4</div></div><span class="badge badge-danger">-4</span></li>
+    
+      <li><div><div class="cell-title">Tania Akter</div><div class="cell-sub">Technical Skills: level 0 / required 4</div></div><span class="badge badge-danger">-4</span></li>
+    
+      <li><div><div class="cell-title">Karim Uddin</div><div class="cell-sub">Communication: level 0 / required 3</div></div><span class="badge badge-danger">-3</span></li>
+    
+      <li><div><div class="cell-title">Karim Uddin</div><div class="cell-sub">Compliance &amp; Safety: level 0 / required 3</div></div><span class="badge badge-danger">-3</span></li>
+    
+      <li><div><div class="cell-title">Karim Uddin</div><div class="cell-sub">Leadership: level 0 / required 3</div></div><span class="badge badge-danger">-3</span></li>
+    
+      <li><div><div class="cell-title">Rafiq Ahmed</div><div class="cell-sub">Communication: level 0 / required 3</div></div><span class="badge badge-danger">-3</span></li>
+    </ul>
+    
+  </div>
+  <div class="card">
+    <div class="card-header"><h3>Employees without a trainer</h3><a href="hr-employees.html" class="small">Assign now</a></div>
+    
+<div class="empty"><svg class="icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg><p>Every employee has a trainer.</p></div>
+
+  </div>
+</div>
+<script id="chart-data" type="application/json">{"skills": {"labels": ["Beginner", "Basic", "Intermediate", "Advanced", "Expert"], "datasets": [{"label": "Employees x categories", "values": [0, 0, 0, 0, 1]}]}, "progress": {"labels": ["Rafiq Ahmed", "Tania Akter", "Karim Uddin"], "datasets": [{"label": "Avg progress %", "values": [30, 67, 0]}], "max": 100}}</script>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('employee','employee.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('employee',"My Dashboard");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head"><div><h2>Welcome, Rafiq</h2><p>Your personal training progress and skill levels.</p></div>
+  <a href="employee-trainings.html" class="btn btn-primary">Continue learning</a></div>
+
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div><div class="stat-value">2</div><div class="stat-label">Assigned modules</div></div></div>
+  <div class="card stat-card"><div class="stat-icon green"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div><div><div class="stat-value">0</div><div class="stat-label">Completed</div></div></div>
+  <div class="card stat-card"><div class="stat-icon amber"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></div><div><div class="stat-value">2</div><div class="stat-label">Tasks to submit</div></div></div>
+  <div class="card stat-card"><div class="stat-icon cyan"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="stat-value">30%</div><div class="stat-label">Overall progress</div></div></div>
+</div>
+
+<div class="grid grid-2 section">
+  <div class="card"><div class="card-header"><h3>Progress by module</h3></div><div class="card-body chart-box"><canvas data-chart="bar" data-key="progress" data-height="250"></canvas></div></div>
+  <div class="card"><div class="card-header"><h3>Skill level vs required</h3></div><div class="card-body chart-box"><canvas data-chart="bar" data-key="skills" data-height="250"></canvas></div></div>
+</div>
+
+<div class="grid grid-2 section">
+  <div class="card">
+    <div class="card-header"><h3>My trainings</h3><a href="employee-trainings.html" class="small">View all</a></div>
+    
+    <ul class="list">
+      <li style="flex-direction:column;align-items:stretch;gap:.4rem">
+        <div class="flex between"><a href="employee-trainings-2.html" class="cell-title">Workplace Safety Essentials</a><span class="badge badge-not_started">Not Started</span></div>
+        
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+
+      </li>
+      <li style="flex-direction:column;align-items:stretch;gap:.4rem">
+        <div class="flex between"><a href="employee-trainings-1.html" class="cell-title">Python for Beginners</a><span class="badge badge-in_progress">In Progress</span></div>
+        
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="mid" data-value="60"></span></div>
+  <span class="pct">60%</span>
+</div>
+
+      </li></ul>
+    
+  </div>
+  <div class="card">
+    <div class="card-header"><h3>Tasks to submit</h3><a href="employee-tasks.html" class="small">View all</a></div>
+    
+    <ul class="list">
+      <li><div><div class="cell-title">Safety Quiz Reflection</div><div class="cell-sub">Workplace Safety Essentials &middot; due 27 Dec</div></div>
+      <div class="actions"><a href="employee-tasks-4-submit.html" class="btn btn-primary btn-sm">Submit</a></div></li>
+    
+      <li><div><div class="cell-title">Functions Practice Sheet</div><div class="cell-sub">Python for Beginners &middot; due 10 Jan</div></div>
+      <div class="actions"><a href="employee-tasks-2-submit.html" class="btn btn-primary btn-sm">Submit</a></div></li>
+    </ul>
+    
+  </div>
+</div>
+
+<div class="card section">
+  <div class="card-header"><h3>Latest trainer feedback</h3><a href="employee-feedback.html" class="small">View all</a></div>
+  
+  <div class="card-body" style="display:grid;gap:1rem">
+    
+    <div class="flex gap-2">
+      <div class="score-circle">85/100</div>
+      <div style="flex:1"><div class="cell-title">Write a Number Guessing Program</div><div class="cell-sub mb-2" style="margin-bottom:.4rem">by Imran Hossain &middot; 20 Dec 2026</div><div class="feedback-box">Good logic and clean code. Add hints like &#x27;too high/low&#x27; and handle invalid input next time.</div></div>
+    </div>
+    
+  </div>
+  
+</div>
+<script id="chart-data" type="application/json">{"progress": {"labels": ["Workplace Safety Essentials", "Python for Beginners"], "datasets": [{"label": "Progress %", "values": [0, 60]}], "max": 100}, "skills": {"labels": ["Communication", "Compliance \u0026 Safety", "Leadership", "Technical Skills"], "datasets": [{"label": "Your level", "values": [0, 0, 0, 5]}, {"label": "Required level", "values": [3, 3, 3, 4]}], "max": 5}}</script>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

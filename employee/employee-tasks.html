@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('employee','employee-tasks.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('employee',"My Tasks");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head">
+  <div><h2>Assignments</h2><p>All tasks from your assigned modules.</p></div>
+  <form method="get"><select name="state" class="form-control" onchange="this.form.submit()">
+    <option value="">All tasks</option>
+    <option value="pending" >To do</option>
+    <option value="overdue" >Overdue</option>
+    <option value="submitted" >Submitted</option>
+    <option value="evaluated" >Evaluated</option>
+  </select></form>
+</div>
+<div class="card"><div class="table-wrap"><table class="table">
+  <thead><tr><th>Task</th><th>Module</th><th>Due</th><th>Status</th><th>Score</th><th></th></tr></thead>
+  <tbody>
+  
+    <tr>
+      <td class="cell-title">Safety Quiz Reflection</td><td>Workplace Safety Essentials</td>
+      <td class="nowrap">27 Dec 2026</td>
+      <td><span class="badge badge-pending">To do</span></td>
+      <td>-</td>
+      <td class="text-right"><a href="employee-tasks-4-submit.html" class="btn btn-primary btn-sm">Submit</a></td>
+    </tr>
+  
+    <tr>
+      <td class="cell-title">Write a Number Guessing Program</td><td>Python for Beginners</td>
+      <td class="nowrap">03 Jan 2027</td>
+      <td><span class="badge badge-evaluated">Evaluated</span></td>
+      <td>85 / 100</td>
+      <td class="text-right"><a href="employee-feedback.html" class="btn btn-outline btn-sm">Feedback</a></td>
+    </tr>
+  
+    <tr>
+      <td class="cell-title">Functions Practice Sheet</td><td>Python for Beginners</td>
+      <td class="nowrap">10 Jan 2027</td>
+      <td><span class="badge badge-pending">To do</span></td>
+      <td>-</td>
+      <td class="text-right"><a href="employee-tasks-2-submit.html" class="btn btn-primary btn-sm">Submit</a></td>
+    </tr>
+  
+  </tbody>
+</table></div></div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

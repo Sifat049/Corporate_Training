@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('employee','employee-trainings.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('employee',"My Trainings");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head">
+  <div><h2>Assigned training modules</h2><p>Open a module to read lessons, watch resources and submit tasks.</p></div>
+  <form method="get"><select name="status" class="form-control" onchange="this.form.submit()">
+    <option value="">All statuses</option>
+    <option value="not_started" >Not started</option>
+    <option value="in_progress" >In progress</option>
+    <option value="completed" >Completed</option>
+  </select></form>
+</div>
+
+<div class="grid grid-3">
+  
+  <div class="card module-card">
+    <div class="flex between items-center"><span class="badge badge-primary">Compliance &amp; Safety</span><span class="badge badge-not_started">Not Started</span></div>
+    <h3>Workplace Safety Essentials</h3>
+    <p class="muted small mb-0">Basic safety rules, emergency procedures and reporting every employee must know.</p>
+    <div class="small muted">Beginner &middot; 4h &middot; Due 09 Jan 2027</div>
+    
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+
+    <a href="employee-trainings-2.html" class="btn btn-primary btn-block">Start</a>
+  </div>
+  
+  <div class="card module-card">
+    <div class="flex between items-center"><span class="badge badge-primary">Technical Skills</span><span class="badge badge-in_progress">In Progress</span></div>
+    <h3>Python for Beginners</h3>
+    <p class="muted small mb-0">Learn Python basics: variables, conditions, loops and functions with hands-on practice.</p>
+    <div class="small muted">Beginner &middot; 12h &middot; Due 19 Jan 2027</div>
+    
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="mid" data-value="60"></span></div>
+  <span class="pct">60%</span>
+</div>
+
+    <a href="employee-trainings-1.html" class="btn btn-primary btn-block">Continue</a>
+  </div>
+  
+</div>
+
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('hr','hr-skill-gaps.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('hr',"Skill Gap Analysis");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head"><div><h2>Skill gaps</h2><p>Employees whose current level is below the required level of a category. Not-assessed counts as level 0.</p></div></div>
+<div class="card">
+  <form method="get" class="filter-bar">
+    <input type="search" class="form-control search" placeholder="Filter results..." data-table-filter="gapTable">
+    <select name="category" class="form-control" onchange="this.form.submit()">
+      <option value="0">All categories</option>
+      <option value="2" >Communication</option><option value="4" >Compliance &amp; Safety</option><option value="3" >Leadership</option><option value="1" >Technical Skills</option>
+    </select>
+    <span class="muted small">11 gaps found</span>
+  </form>
+  <div class="table-wrap">
+    <table class="table" id="gapTable">
+      <thead><tr><th>Employee</th><th>Category</th><th>Current</th><th>Required</th><th>Gap</th><th></th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">KU</div>
+  <div><div class="cell-title">Karim Uddin</div><div class="cell-sub">@employee3</div></div>
+</div>
+</td>
+          <td>Technical Skills</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 4">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>4</td>
+          <td><span class="badge badge-danger">-4</span></td>
+          <td class="text-right"><a href="hr-employees-7.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">TA</div>
+  <div><div class="cell-title">Tania Akter</div><div class="cell-sub">@employee2</div></div>
+</div>
+</td>
+          <td>Technical Skills</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 4">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>4</td>
+          <td><span class="badge badge-danger">-4</span></td>
+          <td class="text-right"><a href="hr-employees-6.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">KU</div>
+  <div><div class="cell-title">Karim Uddin</div><div class="cell-sub">@employee3</div></div>
+</div>
+</td>
+          <td>Communication</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>3</td>
+          <td><span class="badge badge-danger">-3</span></td>
+          <td class="text-right"><a href="hr-employees-7.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">KU</div>
+  <div><div class="cell-title">Karim Uddin</div><div class="cell-sub">@employee3</div></div>
+</div>
+</td>
+          <td>Compliance &amp; Safety</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>3</td>
+          <td><span class="badge badge-danger">-3</span></td>
+          <td class="text-right"><a href="hr-employees-7.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">KU</div>
+  <div><div class="cell-title">Karim Uddin</div><div class="cell-sub">@employee3</div></div>
+</div>
+</td>
+          <td>Leadership</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>3</td>
+          <td><span class="badge badge-danger">-3</span></td>
+          <td class="text-right"><a href="hr-employees-7.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">RA</div>
+  <div><div class="cell-title">Rafiq Ahmed</div><div class="cell-sub">@employee1</div></div>
+</div>
+</td>
+          <td>Communication</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>3</td>
+          <td><span class="badge badge-danger">-3</span></td>
+          <td class="text-right"><a href="hr-employees-5.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">RA</div>
+  <div><div class="cell-title">Rafiq Ahmed</div><div class="cell-sub">@employee1</div></div>
+</div>
+</td>
+          <td>Compliance &amp; Safety</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>3</td>
+          <td><span class="badge badge-danger">-3</span></td>
+          <td class="text-right"><a href="hr-employees-5.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">RA</div>
+  <div><div class="cell-title">Rafiq Ahmed</div><div class="cell-sub">@employee1</div></div>
+</div>
+</td>
+          <td>Leadership</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>3</td>
+          <td><span class="badge badge-danger">-3</span></td>
+          <td class="text-right"><a href="hr-employees-5.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">TA</div>
+  <div><div class="cell-title">Tania Akter</div><div class="cell-sub">@employee2</div></div>
+</div>
+</td>
+          <td>Communication</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>3</td>
+          <td><span class="badge badge-danger">-3</span></td>
+          <td class="text-right"><a href="hr-employees-6.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">TA</div>
+  <div><div class="cell-title">Tania Akter</div><div class="cell-sub">@employee2</div></div>
+</div>
+</td>
+          <td>Compliance &amp; Safety</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>3</td>
+          <td><span class="badge badge-danger">-3</span></td>
+          <td class="text-right"><a href="hr-employees-6.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">TA</div>
+  <div><div class="cell-title">Tania Akter</div><div class="cell-sub">@employee2</div></div>
+</div>
+</td>
+          <td>Leadership</td>
+          <td>
+<span class="level-dots" title="Level 0 / required 3">
+  <i class="gap"></i><i class="gap"></i><i class="gap"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Not assessed</span></td>
+          <td>3</td>
+          <td><span class="badge badge-danger">-3</span></td>
+          <td class="text-right"><a href="hr-employees-6.html" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>
