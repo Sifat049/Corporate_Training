@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Corporate Training</title>
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/style.css">
+  
+</head>
+<body>
+  
+<div class="auth">
+  <section class="auth-hero">
+    <div class="brand">
+      <div class="brand-logo">CT</div>
+      <div class="brand-text">Corporate Training<small>Skill Evaluation System</small></div>
+    </div>
+    <div>
+      <h2>Grow skills. Close gaps. Track every step of training.</h2>
+      <p>One platform for Admins, HR Managers, Trainers and Employees to plan training, submit work and measure real progress.</p>
+      <ul class="feature-list">
+        <li><span class="dot"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span> Structured training modules with video &amp; document resources</li>
+        <li><span class="dot"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span> Assignments, submissions and trainer feedback</li>
+        <li><span class="dot"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Live skill-gap and progress dashboards</li>
+      </ul>
+    </div>
+    <p class="small" style="margin:0">Academic project demonstration &middot; Django + SQLite</p>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-box">
+      
+
+
+      
+<h1>Welcome back</h1>
+<p class="sub">Sign in to continue to your dashboard.</p>
+
+<form method="post" novalidate data-lock>
+  
+  
+  
+
+  
+<div class="form-group ">
+  
+    <label for="id_username">Username<span class="req">*</span></label>
+    <input type="text" name="username" autofocus placeholder="Username" maxlength="150" class="form-control" required id="id_username">
+  
+  
+  
+</div>
+
+  <div class="form-group ">
+    <label for="id_password">Password<span class="req">*</span></label>
+    <div class="password-wrap">
+      <input type="password" name="password" placeholder="Password" autocomplete="current-password" class="form-control" required id="id_password">
+      <button type="button" data-toggle-password>Show</button>
+    </div>
+    
+  </div>
+  <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+</form>
+
+<p class="auth-foot">New employee? <a href="register.html">Create an account</a></p>
+
+<div class="demo-box">
+  <strong>Demo accounts</strong> (ei account diye login koro)<br>
+  Admin: <code>admin</code> / <code>Admin@123</code><br>
+  HR: <code>hr_manager</code> / <code>Hr@12345</code><br>
+  Trainer: <code>trainer1</code> / <code>Trainer@123</code><br>
+  Employee: <code>employee1</code> / <code>Employee@123</code>
+</div>
+
+    </div>
+  </section>
+</div>
+
+  <script src="static/js/app.js"></script>
+  <script src="static/js/charts.js"></script>
+  
+<script src="static/js/demo.js"></script>
+</body>
+</html>

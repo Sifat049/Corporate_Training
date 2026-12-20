@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | Corporate Training</title>
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/style.css">
+  
+</head>
+<body>
+  
+<div class="auth">
+  <section class="auth-hero">
+    <div class="brand">
+      <div class="brand-logo">CT</div>
+      <div class="brand-text">Corporate Training<small>Skill Evaluation System</small></div>
+    </div>
+    <div>
+      <h2>Grow skills. Close gaps. Track every step of training.</h2>
+      <p>One platform for Admins, HR Managers, Trainers and Employees to plan training, submit work and measure real progress.</p>
+      <ul class="feature-list">
+        <li><span class="dot"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span> Structured training modules with video &amp; document resources</li>
+        <li><span class="dot"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span> Assignments, submissions and trainer feedback</li>
+        <li><span class="dot"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Live skill-gap and progress dashboards</li>
+      </ul>
+    </div>
+    <p class="small" style="margin:0">Academic project demonstration &middot; Django + SQLite</p>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-box">
+      
+
+
+      
+<h1>Create employee account</h1>
+<p class="sub">Your account will be activated after Admin approval.</p>
+
+<form method="post" novalidate data-lock>
+  
+  
+
+  <div class="form-row">
+    
+<div class="form-group ">
+  
+    <label for="id_first_name">First name<span class="req">*</span></label>
+    <input type="text" name="first_name" maxlength="60" class="form-control" required id="id_first_name">
+  
+  
+  
+</div>
+
+    
+<div class="form-group ">
+  
+    <label for="id_last_name">Last name<span class="req">*</span></label>
+    <input type="text" name="last_name" maxlength="60" class="form-control" required id="id_last_name">
+  
+  
+  
+</div>
+
+  </div>
+  
+<div class="form-group ">
+  
+    <label for="id_username">Username<span class="req">*</span></label>
+    <input type="text" name="username" maxlength="150" autocapitalize="none" autocomplete="username" autofocus class="form-control" required id="id_username">
+  
+  <small class="help">Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</small>
+  
+</div>
+
+  
+<div class="form-group ">
+  
+    <label for="id_email">Email<span class="req">*</span></label>
+    <input type="email" name="email" maxlength="320" class="form-control" required id="id_email">
+  
+  
+  
+</div>
+
+  <div class="form-row">
+    
+<div class="form-group ">
+  
+    <label for="id_department">Department<span class="req">*</span></label>
+    <input type="text" name="department" maxlength="100" class="form-control" required id="id_department">
+  
+  
+  
+</div>
+
+    
+<div class="form-group ">
+  
+    <label for="id_job_title">Job title<span class="req">*</span></label>
+    <input type="text" name="job_title" maxlength="100" class="form-control" required id="id_job_title">
+  
+  
+  
+</div>
+
+  </div>
+  
+<div class="form-group ">
+  
+    <label for="id_phone">Phone</label>
+    <input type="text" name="phone" maxlength="20" class="form-control" id="id_phone">
+  
+  
+  
+</div>
+
+  
+<div class="form-group ">
+  
+    <label for="id_password1">Password<span class="req">*</span></label>
+    <input type="password" name="password1" autocomplete="new-password" class="form-control" required id="id_password1">
+  
+  <small class="help"><ul><li>Your password can’t be too similar to your other personal information.</li><li>Your password must contain at least 8 characters.</li><li>Your password can’t be a commonly used password.</li><li>Your password can’t be entirely numeric.</li></ul></small>
+  
+</div>
+
+  
+<div class="form-group ">
+  
+    <label for="id_password2">Password confirmation<span class="req">*</span></label>
+    <input type="password" name="password2" autocomplete="new-password" class="form-control" required id="id_password2">
+  
+  <small class="help">Enter the same password as before, for verification.</small>
+  
+</div>
+
+  <button type="submit" class="btn btn-primary btn-block">Register</button>
+</form>
+<p class="auth-foot">Already registered? <a href="index.html">Sign in</a></p>
+
+    </div>
+  </section>
+</div>
+
+  <script src="static/js/app.js"></script>
+  <script src="static/js/charts.js"></script>
+  
+<script src="static/js/demo.js"></script>
+</body>
+</html>
