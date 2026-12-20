@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('admin','admin-panel-categories.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('admin',"Edit Category: Compliance &amp; Safety");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="card form-card">
+  
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="id_name">Name<span class="req">*</span></label>
+    <input type="text" name="name" value="Compliance &amp; Safety" maxlength="100" class="form-control" required id="id_name">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_description">Description</label>
+    <textarea name="description" cols="40" rows="3" class="form-control" id="id_description">
+Workplace rules, safety and company policy.</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_required_level">Required level<span class="req">*</span></label>
+    <select name="required_level" class="form-control" id="id_required_level">
+  <option value="1">1 - Beginner</option>
+
+  <option value="2">2 - Basic</option>
+
+  <option value="3" selected>3 - Intermediate</option>
+
+  <option value="4">4 - Advanced</option>
+
+  <option value="5">5 - Expert</option>
+
+</select>
+  
+  <small class="help">Employees should reach at least this skill level in this category.</small>
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Update category</button>
+        
+          <a href="admin-panel-categories.html" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('admin','modules.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('admin',"Edit Module: Python for Beginners");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="card form-card">
+  
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="id_title">Title<span class="req">*</span></label>
+    <input type="text" name="title" value="Python for Beginners" maxlength="200" class="form-control" required id="id_title">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_category">Category<span class="req">*</span></label>
+    <select name="category" class="form-control" required id="id_category">
+  <option value="">---------</option>
+
+  <option value="2">Communication</option>
+
+  <option value="4">Compliance &amp; Safety</option>
+
+  <option value="3">Leadership</option>
+
+  <option value="1" selected>Technical Skills</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_description">Description<span class="req">*</span></label>
+    <textarea name="description" cols="40" rows="4" class="form-control" required id="id_description">
+Learn Python basics: variables, conditions, loops and functions with hands-on practice.</textarea>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_difficulty">Difficulty<span class="req">*</span></label>
+    <select name="difficulty" class="form-control" id="id_difficulty">
+  <option value="beginner" selected>Beginner</option>
+
+  <option value="intermediate">Intermediate</option>
+
+  <option value="advanced">Advanced</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_duration_hours">Duration hours<span class="req">*</span></label>
+    <input type="number" name="duration_hours" value="12" min="0" class="form-control" required id="id_duration_hours">
+  
+  <small class="help">Estimated hours (1-200)</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label class="check-label" for="id_is_published"><input type="checkbox" name="is_published" class="form-check" id="id_is_published" checked> <span>Published (visible for assignment)</span></label>
+  
+  
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Update module</button>
+        
+          <a href="modules-1.html" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

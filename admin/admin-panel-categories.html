@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('admin','admin-panel-categories.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('admin',"Training Categories");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head">
+  <div><h2>Categories</h2><p>Group training modules and set the skill level employees should reach.</p></div>
+  <a href="admin-panel-categories-add.html" class="btn btn-primary">+ Add category</a>
+</div>
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Category</th><th>Description</th><th>Required level</th><th>Modules</th><th></th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="cell-title">Technical Skills</td>
+          <td class="muted">Programming, tools and technical problem solving.</td>
+          <td>
+<span class="level-dots" title="Level 4 / required 4">
+  <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i>
+</span>
+ <span class="small muted">Advanced</span></td>
+          <td>1</td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="admin-panel-categories-1-edit.html" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete category 'Technical Skills'?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td>
+        </tr>
+      
+        <tr>
+          <td class="cell-title">Communication</td>
+          <td class="muted">Written and verbal communication at work.</td>
+          <td>
+<span class="level-dots" title="Level 3 / required 3">
+  <i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Intermediate</span></td>
+          <td>1</td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="admin-panel-categories-2-edit.html" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete category 'Communication'?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td>
+        </tr>
+      
+        <tr>
+          <td class="cell-title">Leadership</td>
+          <td class="muted">Team management and decision making.</td>
+          <td>
+<span class="level-dots" title="Level 3 / required 3">
+  <i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Intermediate</span></td>
+          <td>1</td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="admin-panel-categories-3-edit.html" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete category 'Leadership'?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td>
+        </tr>
+      
+        <tr>
+          <td class="cell-title">Compliance &amp; Safety</td>
+          <td class="muted">Workplace rules, safety and company policy.</td>
+          <td>
+<span class="level-dots" title="Level 3 / required 3">
+  <i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i>
+</span>
+ <span class="small muted">Intermediate</span></td>
+          <td>1</td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="admin-panel-categories-4-edit.html" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete category 'Compliance &amp; Safety'?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

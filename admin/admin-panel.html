@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('admin','admin-panel.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('admin',"Admin Dashboard");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head">
+  <div><h2>System overview</h2><p>Organisation-wide training statistics at a glance.</p></div>
+  <div class="actions">
+    <a href="admin-panel-staff-add.html" class="btn btn-primary">+ Add HR / Trainer</a>
+    <a href="modules-add.html" class="btn btn-outline">+ New module</a>
+  </div>
+</div>
+
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="stat-value">3</div><div class="stat-label">Approved employees</div></div></div>
+  <div class="card stat-card"><div class="stat-icon amber"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></div><div><div class="stat-value">1</div><div class="stat-label">Pending approvals</div></div></div>
+  <div class="card stat-card"><div class="stat-icon cyan"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div><div><div class="stat-value">2</div><div class="stat-label">Trainers</div></div></div>
+  <div class="card stat-card"><div class="stat-icon green"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="stat-value">1</div><div class="stat-label">HR Managers</div></div></div>
+</div>
+<div class="grid grid-4 section">
+  <div class="card stat-card"><div class="stat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><div class="stat-value">4</div><div class="stat-label">Categories</div></div></div>
+  <div class="card stat-card"><div class="stat-icon cyan"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div><div class="stat-value">4</div><div class="stat-label">Training modules</div></div></div>
+  <div class="card stat-card"><div class="stat-icon amber"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><div><div class="stat-value">5</div><div class="stat-label">Assignments</div></div></div>
+  <div class="card stat-card"><div class="stat-icon green"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="stat-value">0%</div><div class="stat-label">Completion rate</div></div></div>
+</div>
+
+<div class="grid grid-2 section">
+  <div class="card"><div class="card-header"><h3>Training status</h3></div><div class="card-body chart-box"><canvas data-chart="donut" data-key="status"></canvas></div></div>
+  <div class="card"><div class="card-header"><h3>Modules per category</h3></div><div class="card-body chart-box"><canvas data-chart="bar" data-key="categories" data-height="240"></canvas></div></div>
+</div>
+
+<div class="grid grid-2 section">
+  <div class="card">
+    <div class="card-header"><h3>Pending employee approvals</h3><a href="admin-panel-employees.html" class="small">View all</a></div>
+    
+    <ul class="list">
+      
+      <li>
+        <div><div class="cell-title">Mehedi Hasan</div><div class="cell-sub">mehedi@corptrain.local &middot; Finance</div></div>
+        <form method="post" action="#" class="inline"><button class="btn btn-success btn-sm">Approve</button></form>
+      </li>
+      
+    </ul>
+    
+  </div>
+  <div class="card">
+    <div class="card-header"><h3>Recent submissions</h3></div>
+    
+    <ul class="list">
+      
+      <li><div><div class="cell-title">Write a Status Update Email</div><div class="cell-sub">Tania Akter &middot; Effective Business Communication</div></div><span class="badge badge-submitted">Submitted</span></li>
+      
+      <li><div><div class="cell-title">Write a Number Guessing Program</div><div class="cell-sub">Rafiq Ahmed &middot; Python for Beginners</div></div><span class="badge badge-evaluated">Evaluated</span></li>
+      
+    </ul>
+    
+  </div>
+</div>
+<script id="chart-data" type="application/json">{"status": {"labels": ["Not Started", "In Progress", "Completed"], "values": [3, 2, 0], "colors": ["#94a3b8", "#f59e0b", "#10b981"]}, "categories": {"labels": ["Technical Skills", "Communication", "Leadership", "Compliance \u0026 Safety"], "datasets": [{"label": "Modules", "values": [1, 1, 1, 1]}]}}</script>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

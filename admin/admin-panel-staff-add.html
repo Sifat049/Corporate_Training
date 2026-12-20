@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('admin','admin-panel-staff.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('admin',"Add HR Manager / Trainer");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="card form-card">
+  <div class="card-header"><span class="muted">Create a staff account. They can log in immediately with these credentials.</span></div>
+  <div class="card-body">
+    <form method="post" novalidate data-lock >
+      
+      
+
+      
+<div class="form-group ">
+  
+    <label for="id_first_name">First name<span class="req">*</span></label>
+    <input type="text" name="first_name" maxlength="60" class="form-control" required id="id_first_name">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_last_name">Last name<span class="req">*</span></label>
+    <input type="text" name="last_name" maxlength="60" class="form-control" required id="id_last_name">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_username">Username<span class="req">*</span></label>
+    <input type="text" name="username" maxlength="150" autocapitalize="none" autocomplete="username" autofocus class="form-control" required id="id_username">
+  
+  <small class="help">Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_email">Email<span class="req">*</span></label>
+    <input type="email" name="email" maxlength="320" class="form-control" required id="id_email">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_phone">Phone</label>
+    <input type="text" name="phone" maxlength="20" class="form-control" id="id_phone">
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_password1">Password<span class="req">*</span></label>
+    <input type="password" name="password1" autocomplete="new-password" class="form-control" required id="id_password1">
+  
+  <small class="help"><ul><li>Your password can’t be too similar to your other personal information.</li><li>Your password must contain at least 8 characters.</li><li>Your password can’t be a commonly used password.</li><li>Your password can’t be entirely numeric.</li></ul></small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_password2">Password confirmation<span class="req">*</span></label>
+    <input type="password" name="password2" autocomplete="new-password" class="form-control" required id="id_password2">
+  
+  <small class="help">Enter the same password as before, for verification.</small>
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_role">Role<span class="req">*</span></label>
+    <select name="role" class="form-control" id="id_role">
+  <option value="hr">HR Manager</option>
+
+  <option value="trainer">Trainer</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_expertise">Expertise</label>
+    <input type="text" name="expertise" maxlength="200" class="form-control" id="id_expertise">
+  
+  <small class="help">Trainer hole expertise likhun (optional).</small>
+  
+</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Create account</button>
+        
+          <a href="admin-panel-staff.html" class="btn btn-outline">Cancel</a>
+        
+      </div>
+    </form>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

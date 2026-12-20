@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('admin','admin-panel-employees.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('admin',"Employee Accounts");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head"><div><h2>Employee approvals</h2><p>New employees cannot log in until you approve their account.</p></div></div>
+<div class="card">
+  <form method="get" class="filter-bar">
+    <input type="search" name="q" value="" class="form-control search" placeholder="Search name, username or email...">
+    <select name="status" class="form-control" onchange="this.form.submit()">
+      <option value="pending" selected>Pending approval (1)</option>
+      <option value="approved" >Approved</option>
+      <option value="all" >All employees</option>
+    </select>
+    <button class="btn btn-outline">Search</button>
+  </form>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Employee</th><th>Department</th><th>Email</th><th>Trainer</th><th>Registered</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><div class="cell-user">
+  <div class="avatar">MH</div>
+  <div><div class="cell-title">Mehedi Hasan</div><div class="cell-sub">@newhire</div></div>
+</div>
+</td>
+          <td>Finance<div class="cell-sub">Accounts Trainee</div></td>
+          <td>mehedi@corptrain.local</td>
+          <td>-</td>
+          <td class="nowrap">20 Dec 2026</td>
+          <td><span class="badge badge-pending">Pending</span></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            
+            <form method="post" action="#" class="inline"><button class="btn btn-success btn-sm">Approve</button></form>
+            
+            <form method="post" action="#" class="inline" data-confirm="Delete the account of Mehedi Hasan? This cannot be undone.">
+              <button class="btn btn-danger btn-sm">Reject</button>
+            </form>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

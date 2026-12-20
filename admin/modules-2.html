@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('admin','modules.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('admin',"Effective Business Communication");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head">
+  <div>
+    <div class="flex gap-1 wrap items-center">
+      <span class="badge badge-primary">Communication</span>
+      <span class="badge badge-muted">Intermediate</span>
+      <span class="badge badge-muted">8 hours</span>
+      <span class="badge badge-approved">Published</span>
+    </div>
+    <p class="mt-1">Write clear emails, run productive meetings and give feedback professionally.</p>
+  </div>
+  <div class="actions">
+    <a href="modules-2-edit.html" class="btn btn-outline">Edit module</a>
+    <a href="modules.html" class="btn btn-outline">&larr; Back</a>
+  </div>
+</div>
+
+<div class="grid grid-main">
+  <div>
+    <!-- Lessons -->
+    <div class="card">
+      <div class="card-header"><h3>Lessons (2)</h3><a href="modules-2-lessons-add.html" class="btn btn-primary btn-sm">+ Add lesson</a></div>
+      
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>#</th><th>Title</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>1</td><td><div class="cell-title">Writing Professional Emails</div><div class="cell-sub">A good email has a clear subject, short paragraphs and one clear request.</div></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="lessons-4-edit.html" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete this lesson?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td></tr>
+        
+          <tr><td>2</td><td><div class="cell-title">Running Effective Meetings</div><div class="cell-sub">Share the agenda early, keep time, and end with action items and owners.</div></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="lessons-5-edit.html" class="btn btn-outline btn-sm">Edit</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete this lesson?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td></tr>
+        
+        </tbody></table></div>
+      
+    </div>
+
+    <!-- Resources -->
+    <div class="card">
+      <div class="card-header"><h3>Video &amp; document resources (0)</h3><a href="modules-2-resources-add.html" class="btn btn-primary btn-sm">+ Upload resource</a></div>
+      
+<div class="empty"><svg class="icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><p>No resources uploaded.</p></div>
+
+    </div>
+
+    <!-- Tasks -->
+    <div class="card">
+      <div class="card-header"><h3>Tasks / assignments (1)</h3><a href="modules-2-tasks-add.html" class="btn btn-primary btn-sm">+ Create task</a></div>
+      
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Task</th><th>Due</th><th>Max score</th><th>Submissions</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr>
+            <td><div class="cell-title">Write a Status Update Email</div><div class="cell-sub">Write a 150-200 word email updating your manager on a project that is…</div></td>
+            <td class="nowrap">30 Dec 2026</td><td>100</td><td>1</td>
+            <td class="text-right"><div class="actions" style="justify-content:flex-end">
+              <a href="tasks-3-edit.html" class="btn btn-outline btn-sm">Edit</a>
+              <form method="post" action="#" class="inline" data-confirm="Delete this task and its submissions?"><button class="btn btn-danger btn-sm">Delete</button></form>
+            </div></td>
+          </tr>
+        
+        </tbody></table></div>
+      
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-header"><h3>Assigned employees</h3></div>
+      
+      <ul class="list">
+        
+        <li style="flex-direction:column;align-items:stretch;gap:.4rem">
+          <div class="flex between"><span class="cell-title">Tania Akter</span><span class="badge badge-in_progress">In Progress</span></div>
+          
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="mid" data-value="67"></span></div>
+  <span class="pct">67%</span>
+</div>
+
+        </li>
+        
+      </ul>
+      
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Details</h3></div>
+      <div class="card-body"><dl class="kv">
+        <dt>Created by</dt><dd>Nusrat Jahan</dd>
+        <dt>Created</dt><dd>20 Dec 2026</dd>
+        <dt>Updated</dt><dd>20 Dec 2026</dd>
+      </dl></div>
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>
