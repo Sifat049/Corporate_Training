@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('trainer','modules.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('trainer',"My Modules");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head">
+  <div><h2>Modules you created</h2><p>Create modules, then add lessons, video/document resources and tasks.</p></div>
+  <a href="modules-add.html" class="btn btn-primary">+ Create module</a>
+</div>
+<div class="card">
+  <form method="get" class="filter-bar">
+    <input type="search" name="q" value="" class="form-control search" placeholder="Search modules...">
+    <select name="category" class="form-control" onchange="this.form.submit()">
+      <option value="">All categories</option>
+      <option value="2" >Communication</option><option value="4" >Compliance &amp; Safety</option><option value="3" >Leadership</option><option value="1" >Technical Skills</option>
+    </select>
+    <button class="btn btn-outline">Search</button>
+  </form>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Module</th><th>Category</th><th>Level</th><th>Hours</th><th>Lessons</th><th>Tasks</th><th>Assigned</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><a href="modules-1.html" class="cell-title">Python for Beginners</a><div class="cell-sub">by Imran Hossain</div></td>
+          <td>Technical Skills</td>
+          <td>Beginner</td>
+          <td>12h</td>
+          <td>3</td>
+          <td>2</td>
+          <td>2</td>
+          <td><span class="badge badge-approved">Published</span></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="modules-1.html" class="btn btn-outline btn-sm">Manage</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete 'Python for Beginners' with all lessons, resources and tasks?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td>
+        </tr>
+      
+        <tr>
+          <td><a href="modules-4.html" class="cell-title">Team Leadership Basics</a><div class="cell-sub">by Imran Hossain</div></td>
+          <td>Leadership</td>
+          <td>Intermediate</td>
+          <td>10h</td>
+          <td>2</td>
+          <td>1</td>
+          <td>1</td>
+          <td><span class="badge badge-approved">Published</span></td>
+          <td class="text-right"><div class="actions" style="justify-content:flex-end">
+            <a href="modules-4.html" class="btn btn-outline btn-sm">Manage</a>
+            <form method="post" action="#" class="inline" data-confirm="Delete 'Team Leadership Basics' with all lessons, resources and tasks?"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

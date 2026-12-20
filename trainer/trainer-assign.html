@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('trainer','trainer-assign.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('trainer',"Assign Training");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="grid grid-main">
+  <div class="card">
+    <div class="card-header"><h3>Current assignments</h3></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Employee</th><th>Module</th><th>Due</th><th>Status</th><th style="min-width:150px">Progress</th><th></th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="cell-title">Karim Uddin</td>
+          <td>Team Leadership Basics<div class="cell-sub">Leadership</div></td>
+          <td class="nowrap">29 Jan 2027</td>
+          <td><span class="badge badge-not_started">Not Started</span></td>
+          <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+</td>
+          <td class="text-right"><form method="post" action="#" class="inline" data-confirm="Remove this assignment and the employee's progress in it?"><button class="btn btn-danger btn-sm">Remove</button></form></td>
+        </tr>
+      
+        <tr>
+          <td class="cell-title">Karim Uddin</td>
+          <td>Python for Beginners<div class="cell-sub">Technical Skills</div></td>
+          <td class="nowrap">19 Jan 2027</td>
+          <td><span class="badge badge-not_started">Not Started</span></td>
+          <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+</td>
+          <td class="text-right"><form method="post" action="#" class="inline" data-confirm="Remove this assignment and the employee's progress in it?"><button class="btn btn-danger btn-sm">Remove</button></form></td>
+        </tr>
+      
+        <tr>
+          <td class="cell-title">Rafiq Ahmed</td>
+          <td>Workplace Safety Essentials<div class="cell-sub">Compliance &amp; Safety</div></td>
+          <td class="nowrap">09 Jan 2027</td>
+          <td><span class="badge badge-not_started">Not Started</span></td>
+          <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="low" data-value="0"></span></div>
+  <span class="pct">0%</span>
+</div>
+</td>
+          <td class="text-right"><form method="post" action="#" class="inline" data-confirm="Remove this assignment and the employee's progress in it?"><button class="btn btn-danger btn-sm">Remove</button></form></td>
+        </tr>
+      
+        <tr>
+          <td class="cell-title">Rafiq Ahmed</td>
+          <td>Python for Beginners<div class="cell-sub">Technical Skills</div></td>
+          <td class="nowrap">19 Jan 2027</td>
+          <td><span class="badge badge-in_progress">In Progress</span></td>
+          <td>
+<div class="progress-row">
+  <div class="progress" style="flex:1"><span class="mid" data-value="60"></span></div>
+  <span class="pct">60%</span>
+</div>
+</td>
+          <td class="text-right"><form method="post" action="#" class="inline" data-confirm="Remove this assignment and the employee's progress in it?"><button class="btn btn-danger btn-sm">Remove</button></form></td>
+        </tr>
+      
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Assign a module</h3></div>
+    <div class="card-body">
+      <form method="post" novalidate data-lock>
+        
+        
+
+        
+<div class="form-group ">
+  
+    <label for="id_employee">Employee<span class="req">*</span></label>
+    <select name="employee" class="form-control" required id="id_employee">
+  <option value="" selected>---------</option>
+
+  <option value="7">Karim Uddin (employee3)</option>
+
+  <option value="5">Rafiq Ahmed (employee1)</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_module">Module<span class="req">*</span></label>
+    <select name="module" class="form-control" required id="id_module">
+  <option value="" selected>---------</option>
+
+  <option value="4">Team Leadership Basics [Leadership]</option>
+
+  <option value="3">Workplace Safety Essentials [Compliance &amp; Safety]</option>
+
+  <option value="2">Effective Business Communication [Communication]</option>
+
+  <option value="1">Python for Beginners [Technical Skills]</option>
+
+</select>
+  
+  
+  
+</div>
+
+<div class="form-group ">
+  
+    <label for="id_due_date">Due date</label>
+    <input type="date" name="due_date" class="form-control" id="id_due_date">
+  
+  
+  
+</div>
+
+        <button type="submit" class="btn btn-primary btn-block">Assign module</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

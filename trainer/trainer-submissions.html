@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('trainer','trainer-submissions.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('trainer',"Submissions");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head"><div><h2>Task submissions</h2><p>Evaluate your employees' work and give feedback.</p></div></div>
+<div class="card">
+  <form method="get" class="filter-bar">
+    <input type="search" class="form-control search" placeholder="Filter by employee or task..." data-table-filter="subTable">
+    <select name="status" class="form-control" onchange="this.form.submit()">
+      <option value="">All submissions</option>
+      <option value="submitted" >Pending evaluation</option>
+      <option value="evaluated" >Evaluated</option>
+    </select>
+  </form>
+  <div class="table-wrap"><table class="table" id="subTable">
+    <thead><tr><th>Employee</th><th>Task</th><th>Module</th><th>Submitted</th><th>Status</th><th>Score</th><th></th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><div class="cell-user">
+  <div class="avatar">RA</div>
+  <div><div class="cell-title">Rafiq Ahmed</div><div class="cell-sub">@employee1</div></div>
+</div>
+</td>
+        <td class="cell-title">Write a Number Guessing Program</td>
+        <td>Python for Beginners</td>
+        <td class="nowrap">20 Dec 2026, 13:43</td>
+        <td><span class="badge badge-evaluated">Evaluated</span></td>
+        <td>85 / 100</td>
+        <td class="text-right"><a href="trainer-submissions-1-evaluate.html" class="btn btn-outline btn-sm">Edit feedback</a></td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>

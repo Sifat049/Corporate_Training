@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate Training System</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  
+</head>
+<body>
+  <script src="../static/js/layout.js"></script>
+  
+<div class="app">
+  <!-- ======= Sidebar (role onujayi menu context processor theke ashe) ======= -->
+  <script>Layout.sidebar('trainer','trainer.html');</script>
+
+  <!-- ======= Main area ======= -->
+  <div class="main">
+    <script>Layout.topbar('trainer',"Trainer Dashboard");</script>
+
+    <main class="content">
+      
+
+
+      
+<div class="page-head"><div><h2>Hello, Imran</h2><p>Your trainees, modules and submissions waiting for evaluation.</p></div>
+  <div class="actions"><a href="trainer-assign.html" class="btn btn-primary">Assign training</a><a href="modules-add.html" class="btn btn-outline">+ New module</a></div></div>
+
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="stat-value">2</div><div class="stat-label">Assigned employees</div></div></div>
+  <div class="card stat-card"><div class="stat-icon cyan"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div><div class="stat-value">2</div><div class="stat-label">My modules</div></div></div>
+  <div class="card stat-card"><div class="stat-icon amber"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div><div><div class="stat-value">0</div><div class="stat-label">Pending evaluations</div></div></div>
+  <div class="card stat-card"><div class="stat-icon green"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><div class="stat-value">1</div><div class="stat-label">Evaluated</div></div></div>
+</div>
+
+<div class="grid grid-2 section">
+  <div class="card"><div class="card-header"><h3>Evaluation status</h3></div><div class="card-body chart-box"><canvas data-chart="donut" data-key="evaluation"></canvas></div></div>
+  <div class="card"><div class="card-header"><h3>Trainee progress</h3></div><div class="card-body chart-box"><canvas data-chart="bar" data-key="progress" data-height="240"></canvas></div></div>
+</div>
+
+<div class="card section">
+  <div class="card-header"><h3>Waiting for your evaluation</h3><a href="trainer-submissions.html" class="small">View all</a></div>
+  
+<div class="empty"><svg class="icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><p>All caught up. No submissions waiting.</p></div>
+
+</div>
+<script id="chart-data" type="application/json">{"evaluation": {"labels": ["Pending evaluation", "Evaluated"], "values": [0, 1], "colors": ["#f59e0b", "#10b981"]}, "progress": {"labels": ["Rafiq Ahmed", "Karim Uddin"], "datasets": [{"label": "Avg progress %", "values": [30, 0]}], "max": 100}}</script>
+
+    </main>
+  </div>
+</div>
+
+  <script src="../static/js/app.js"></script>
+  <script src="../static/js/charts.js"></script>
+  
+<script src="../static/js/demo.js"></script>
+</body>
+</html>
